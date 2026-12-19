@@ -51,7 +51,7 @@ echo "${WALK:-}" | tr ';' '\n' | while read -r step; do
   step=$(echo "$step" | sed 's/^ *//; s/ *$//')
   [ -z "$step" ] && continue
   case "$step" in
-    tap:*) tap_text "${step#step}" >/dev/null 2>&1 || true; tap_text "${step#tap:}" ;;
+    tap:*) tap_text "${step#tap:}" ;;
     # field:اللافتة=القيمة — يدوس الحقل، يكتب القيمة، ويقفل الكيبورد قبل الحقل اللي بعده.
     # من غير قفل الكيبورد، الكتابة التانية بتروح على نفس الحقل (الكيبورد بيغطي الحقل اللي بعده).
     field:*)
