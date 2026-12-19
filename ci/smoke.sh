@@ -51,7 +51,19 @@ echo "${WALK:-}" | tr ';' '\n' | while read -r step; do
   step=$(echo "$step" | sed 's/^ *//; s/ *$//')
   [ -z "$step" ] && continue
   case "$step" in
-    tap:*) tap_text "${step#tap:}" ;;
+    tap:*) tap_text "${step#step}" >/dev/null 2>&1 || true; tap_text "${step#tap:}" ;;
+    # field:اللافتة=القيمة — يدوس الحقل، يكتب القيمة، ويقفل الكيبورد قبل الحقل اللي بعده.
+    # من غير قفل الكيبورد، الكتابة التانية بتروح على نفس الحقل (الكيبورد بيغطي الحقل اللي بعده).
+    field:*)
+      spec="${step#field:}"
+      label="${spec%%=*}"
+      value="${spec#*=}"
+      tap_text "$label"
+      sleep 1
+      adb shell input text "$value" < /dev/null
+      sleep 1
+      adb shell input keyevent 4 < /dev/null
+      ;;
     *) adb shell $step < /dev/null ;;
   esac
   sleep 3
