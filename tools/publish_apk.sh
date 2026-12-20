@@ -37,6 +37,22 @@ PKG="$(python3 "$HERE/signing_guard.py" --apk "$APK" --registry "$tmp/fp.json" -
 HAS_TESTS="$(python3 -c 'import json,sys;r=json.load(open(sys.argv[1]));print(str(r["apps"].get(sys.argv[2],{}).get("has_tests")).lower())' "$tmp/fp.json" "$PKG")"
 echo "   الحزمة: $PKG · has_tests=$HAS_TESTS"
 
+echo "— الحارس اللي هيشتغل على الإصدار"
+# إصدارات release بتشتغل بالـworkflow اللي في كوميت التاج، مش من main.
+# تاج على كوميت قديم = حارس قديم = الإصدار يرجع draft في صمت.
+if [ -n "$REPO" ]; then
+  TARGET_SHA="$(git rev-parse HEAD 2>/dev/null || true)"
+  if [ -n "$TARGET_SHA" ]; then
+    WF_A="$(gh api "repos/$REPO/contents/.github/workflows/signing-guard.yml?ref=$TARGET_SHA" --jq .sha 2>/dev/null || true)"
+    WF_M="$(gh api "repos/$REPO/contents/.github/workflows/signing-guard.yml?ref=main" --jq .sha 2>/dev/null || true)"
+    if [ -n "$WF_A" ] && [ -n "$WF_M" ] && [ "$WF_A" != "$WF_M" ]; then
+      echo "::error::كوميت الإصدار فيه نسخة قديمة من الحارس (${WF_A:0:8}) مش نسخة main (${WF_M:0:8}) — الإصدار هيترجع draft. اعمل الإصدار من كوميت على main فيه الحارس الحالي." >&2
+      exit 1
+    fi
+    if [ -n "$WF_A" ]; then echo "   الحارس في كوميت الإصدار مطابق لـmain (${WF_A:0:8})"; fi
+  fi
+fi
+
 echo "— فحص التتابع الفعلي (الـAPK المنشور اللي قبله)"
 # السجل بيقول الختم الصح للتطبيق. الفحص ده بيقول حاجة تانية: هل الجهاز اللي عليه
 # النسخة المنشورة هيقبل التحديث ده؟ (applicationId · الشهادة · versionCode · سلسلة التدوير)
