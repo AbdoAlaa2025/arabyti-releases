@@ -1,103 +1,108 @@
-ARABYTI 0.3.48 (vc56) — سجل نتائج التستات من ملفات Gradle نفسها
-المصدر: build/test-results/**/*.xml (نتيجة Gradle، مش طبع على الشاشة)
+ARABYTI 0.3.48 (vc56) — test results from Gradle XML (build/test-results/**/*.xml)
+Generated 2026-12-20 08:19
 ======================================================================
-[2026-12-20 08:13] com.fleetcontrol.app.BackupRoundTripTest  —  2 tests, 0 failed
-    PASSED  wrongPasswordLeavesDataUntouched
-    PASSED  exportThenWipeThenRestoreBringsEverythingBack
-[2026-12-20 08:13] com.fleetcontrol.app.HomeCardsShotTest  —  1 tests, 0 failed
-    PASSED  homeCards
-[2026-12-20 02:11] com.fleetcontrol.data.DatabaseGuardTest  —  2 tests, 0 failed
-    PASSED  approvesOnlyWithMatchingAuditAndLocksOdometerAndExpense
-    PASSED  auditIsAppendOnlyAndActorIsMember
-[2026-12-20 02:11] com.fleetcontrol.data.DriverMemberRecordTest  —  1 tests, 0 failed
-    PASSED  driverMemberGetsDriverRecordAndOldOnesAreRepaired
-[2026-12-20 02:11] com.fleetcontrol.data.FuelPermissionTest  —  1 tests, 0 failed
-    PASSED  driverFuelIsScopedToAssignedVehicleAndOwnFills
-[2026-12-20 02:11] com.fleetcontrol.data.GeneralExpenseTest  —  1 tests, 0 failed
-    PASSED  generalExpenseWithoutVehicleIsSaved
-[2026-12-20 02:11] com.fleetcontrol.data.MigrationChainTest  —  1 tests, 0 failed
-    PASSED  versionTwoDatabaseOpensStraightOnTheNewestSchema
-[2026-12-20 02:11] com.fleetcontrol.data.MigrationFiveToSixTest  —  1 tests, 0 failed
-    PASSED  fuelFillsSurviveTheReferencePriceColumn
-[2026-12-20 02:11] com.fleetcontrol.data.MigrationFourToFiveTest  —  1 tests, 0 failed
-    PASSED  fuelFillsSurviveTheReferencePriceColumn
-[2026-12-20 02:11] com.fleetcontrol.data.MigrationThreeToFourTest  —  1 tests, 0 failed
-    PASSED  realVersionTwoDatabaseKeepsItsDataAfterUpgrade
-[2026-12-20 02:11] com.fleetcontrol.data.MigrationTwoToThreeTest  —  1 tests, 0 failed
-    PASSED  realVersionTwoDatabaseKeepsItsDataAfterUpgrade
-[2026-12-20 02:11] com.fleetcontrol.data.OdometerPersistenceTest  —  2 tests, 0 failed
-    PASSED  vehicleDriverAndTwoReadingsSurviveCloseAndReopen
-    PASSED  correctionKeepsOriginalPhysicalRowButOnlyReplacementCounts
-[2026-12-20 02:11] com.fleetcontrol.data.OwnerVehicleSetupTest  —  1 tests, 0 failed
-    PASSED  firstOwnerStartingMeterDriverAndPhoneChangeKeepLocalData
-[2026-12-20 02:11] com.fleetcontrol.data.PasswordResetTest  —  2 tests, 0 failed
-    PASSED  unknownNumberIsRejectedAndDoesNotTouchAnything
-    PASSED  ownerCanResetPasswordLocallyAndDataStays
-[2026-12-20 02:11] com.fleetcontrol.data.ShiftCloseRuleTest  —  1 tests, 0 failed
-    PASSED  driverCannotCloseEarlyButManagerCan
-[2026-12-20 02:11] com.fleetcontrol.data.ShiftFlowTest  —  2 tests, 0 failed
-    PASSED  staleOpenShiftIsAutoClosedAsSuspect
-    PASSED  shiftComputesDistanceAndBlocksSecondOpenShift
-[2026-12-20 02:11] com.fleetcontrol.data.TwoFillsTest  —  1 tests, 0 failed
-    PASSED  twoFillsInARowBothPersist
-[2026-12-20 02:11] com.fleetcontrol.data.VehiclePersistenceTest  —  2 tests, 0 failed
-    PASSED  addDriverCloseRoomOpenAgainAndReadDriverList
-    PASSED  addVehicleCloseRoomOpenAgainAndReadItsList
-[2026-12-18 07:37] com.fleetcontrol.data.DatabaseGuardTest  —  2 tests, 0 failed
-    PASSED  approvesOnlyWithMatchingAuditAndLocksOdometerAndExpense
-    PASSED  auditIsAppendOnlyAndActorIsMember
-[2026-12-18 07:37] com.fleetcontrol.data.MigrationThreeToFourTest  —  1 tests, 0 failed
-    PASSED  realVersionTwoDatabaseKeepsItsDataAfterUpgrade
-[2026-12-18 07:37] com.fleetcontrol.data.MigrationTwoToThreeTest  —  1 tests, 0 failed
-    PASSED  realVersionTwoDatabaseKeepsItsDataAfterUpgrade
-[2026-12-18 07:37] com.fleetcontrol.data.OdometerPersistenceTest  —  2 tests, 0 failed
-    PASSED  vehicleDriverAndTwoReadingsSurviveCloseAndReopen
-    PASSED  correctionKeepsOriginalPhysicalRowButOnlyReplacementCounts
-[2026-12-18 07:37] com.fleetcontrol.data.OwnerVehicleSetupTest  —  1 tests, 0 failed
-    PASSED  firstOwnerStartingMeterDriverAndPhoneChangeKeepLocalData
-[2026-12-18 07:37] com.fleetcontrol.data.PasswordResetTest  —  2 tests, 0 failed
-    PASSED  unknownNumberIsRejectedAndDoesNotTouchAnything
-    PASSED  ownerCanResetPasswordLocallyAndDataStays
-[2026-12-18 07:37] com.fleetcontrol.data.ShiftFlowTest  —  2 tests, 0 failed
-    PASSED  staleOpenShiftIsAutoClosedAsSuspect
-    PASSED  shiftComputesDistanceAndBlocksSecondOpenShift
-[2026-12-18 07:37] com.fleetcontrol.data.VehiclePersistenceTest  —  2 tests, 0 failed
-    PASSED  addDriverCloseRoomOpenAgainAndReadDriverList
-    PASSED  addVehicleCloseRoomOpenAgainAndReadItsList
-[2026-12-20 08:14] com.fleetcontrol.domain.AccessTest  —  5 tests, 0 failed
-    PASSED  roleCatalogueAndServerOnlySuperAdmin
-    PASSED  financeDoesNotConferVehicleWriteOrMembershipControl
-    PASSED  operationsAndDriverHaveDistinctGrants
-    PASSED  roleAssignmentCannotEscalateToOwnerOrPlatformAdmin
-    PASSED  viewerCannotWrite
-[2026-12-20 08:14] com.fleetcontrol.domain.CountsTest  —  1 tests, 0 failed
-    PASSED  arabicPluralRules
-[2026-12-20 08:14] com.fleetcontrol.domain.DashboardTest  —  2 tests, 0 failed
-    PASSED  dashboardAddsOnlyPerVehicleDeltas
-    PASSED  licenceAlertIncludesExpiredTodayAndThirtyDaysButNotThirtyOneDaysOrMissing
-[2026-12-20 08:14] com.fleetcontrol.domain.DriverAccountTest  —  5 tests, 0 failed
-    PASSED  negativeBalanceMeansHeOwes
-    PASSED  salaryAndBonusAddAdvanceAndDeductionSubtract
-    PASSED  ledgerEffectSigns
-    PASSED  custodyIsSeparateFromDue
-    PASSED  leaveBalanceSubtractsUsedDays
-[2026-12-20 08:14] com.fleetcontrol.domain.FuelPriceCheckTest  —  4 tests, 0 failed
-    PASSED  the fill itself is not part of its own average
-    PASSED  excess is only when price is above the reference
-    PASSED  average is weighted by litres
-    PASSED  unusual is more than twenty percent away from the average
-[2026-12-20 08:14] com.fleetcontrol.domain.ShiftReportTest  —  4 tests, 0 failed
-    PASSED  openBreakCountsUpToNow
-    PASSED  breaksAreExcludedFromWorkedTime
-    PASSED  noBreaksMeansFullDuration
-    PASSED  durationTextIsReadable
-[2026-12-20 08:14] com.fleetcontrol.domain.VehicleSpendTest  —  5 tests, 0 failed
-    PASSED  consumption and cost per km
-    PASSED  out of range is ignored and general expense is not charged to a vehicle
-    PASSED  fuel total rounds to piasters
-    PASSED  fuel and expenses add up per vehicle
-    PASSED  empty month gives no rows
+com.fleetcontrol.app.BackupRoundTripTest  -  2 tests, 0 not passed
+    ok  wrongPasswordLeavesDataUntouched
+    ok  exportThenWipeThenRestoreBringsEverythingBack
+com.fleetcontrol.app.HomeCardsShotTest  -  1 tests, 0 not passed
+    ok  homeCards
+com.fleetcontrol.app.BackupRoundTripTest  -  2 tests, 0 not passed
+    ok  wrongPasswordLeavesDataUntouched
+    ok  exportThenWipeThenRestoreBringsEverythingBack
+com.fleetcontrol.app.HomeCardsShotTest  -  1 tests, 0 not passed
+    ok  homeCards
+com.fleetcontrol.data.DatabaseGuardTest  -  2 tests, 0 not passed
+    ok  approvesOnlyWithMatchingAuditAndLocksOdometerAndExpense
+    ok  auditIsAppendOnlyAndActorIsMember
+com.fleetcontrol.data.DriverMemberRecordTest  -  1 tests, 0 not passed
+    ok  driverMemberGetsDriverRecordAndOldOnesAreRepaired
+com.fleetcontrol.data.FuelPermissionTest  -  1 tests, 0 not passed
+    ok  driverFuelIsScopedToAssignedVehicleAndOwnFills
+com.fleetcontrol.data.GeneralExpenseTest  -  1 tests, 0 not passed
+    ok  generalExpenseWithoutVehicleIsSaved
+com.fleetcontrol.data.MigrationChainTest  -  1 tests, 0 not passed
+    ok  versionTwoDatabaseOpensStraightOnTheNewestSchema
+com.fleetcontrol.data.MigrationFiveToSixTest  -  1 tests, 0 not passed
+    ok  fuelFillsSurviveTheReferencePriceColumn
+com.fleetcontrol.data.MigrationFourToFiveTest  -  1 tests, 0 not passed
+    ok  fuelFillsSurviveTheReferencePriceColumn
+com.fleetcontrol.data.MigrationThreeToFourTest  -  1 tests, 0 not passed
+    ok  realVersionTwoDatabaseKeepsItsDataAfterUpgrade
+com.fleetcontrol.data.MigrationTwoToThreeTest  -  1 tests, 0 not passed
+    ok  realVersionTwoDatabaseKeepsItsDataAfterUpgrade
+com.fleetcontrol.data.OdometerPersistenceTest  -  2 tests, 0 not passed
+    ok  vehicleDriverAndTwoReadingsSurviveCloseAndReopen
+    ok  correctionKeepsOriginalPhysicalRowButOnlyReplacementCounts
+com.fleetcontrol.data.OwnerVehicleSetupTest  -  1 tests, 0 not passed
+    ok  firstOwnerStartingMeterDriverAndPhoneChangeKeepLocalData
+com.fleetcontrol.data.PasswordResetTest  -  2 tests, 0 not passed
+    ok  unknownNumberIsRejectedAndDoesNotTouchAnything
+    ok  ownerCanResetPasswordLocallyAndDataStays
+com.fleetcontrol.data.ShiftCloseRuleTest  -  1 tests, 0 not passed
+    ok  driverCannotCloseEarlyButManagerCan
+com.fleetcontrol.data.ShiftFlowTest  -  2 tests, 0 not passed
+    ok  staleOpenShiftIsAutoClosedAsSuspect
+    ok  shiftComputesDistanceAndBlocksSecondOpenShift
+com.fleetcontrol.data.TwoFillsTest  -  1 tests, 0 not passed
+    ok  twoFillsInARowBothPersist
+com.fleetcontrol.data.VehiclePersistenceTest  -  2 tests, 0 not passed
+    ok  addDriverCloseRoomOpenAgainAndReadDriverList
+    ok  addVehicleCloseRoomOpenAgainAndReadItsList
+com.fleetcontrol.data.DatabaseGuardTest  -  2 tests, 0 not passed
+    ok  approvesOnlyWithMatchingAuditAndLocksOdometerAndExpense
+    ok  auditIsAppendOnlyAndActorIsMember
+com.fleetcontrol.data.MigrationThreeToFourTest  -  1 tests, 0 not passed
+    ok  realVersionTwoDatabaseKeepsItsDataAfterUpgrade
+com.fleetcontrol.data.MigrationTwoToThreeTest  -  1 tests, 0 not passed
+    ok  realVersionTwoDatabaseKeepsItsDataAfterUpgrade
+com.fleetcontrol.data.OdometerPersistenceTest  -  2 tests, 0 not passed
+    ok  vehicleDriverAndTwoReadingsSurviveCloseAndReopen
+    ok  correctionKeepsOriginalPhysicalRowButOnlyReplacementCounts
+com.fleetcontrol.data.OwnerVehicleSetupTest  -  1 tests, 0 not passed
+    ok  firstOwnerStartingMeterDriverAndPhoneChangeKeepLocalData
+com.fleetcontrol.data.PasswordResetTest  -  2 tests, 0 not passed
+    ok  unknownNumberIsRejectedAndDoesNotTouchAnything
+    ok  ownerCanResetPasswordLocallyAndDataStays
+com.fleetcontrol.data.ShiftFlowTest  -  2 tests, 0 not passed
+    ok  staleOpenShiftIsAutoClosedAsSuspect
+    ok  shiftComputesDistanceAndBlocksSecondOpenShift
+com.fleetcontrol.data.VehiclePersistenceTest  -  2 tests, 0 not passed
+    ok  addDriverCloseRoomOpenAgainAndReadDriverList
+    ok  addVehicleCloseRoomOpenAgainAndReadItsList
+com.fleetcontrol.domain.AccessTest  -  5 tests, 0 not passed
+    ok  roleCatalogueAndServerOnlySuperAdmin
+    ok  financeDoesNotConferVehicleWriteOrMembershipControl
+    ok  operationsAndDriverHaveDistinctGrants
+    ok  roleAssignmentCannotEscalateToOwnerOrPlatformAdmin
+    ok  viewerCannotWrite
+com.fleetcontrol.domain.CountsTest  -  1 tests, 0 not passed
+    ok  arabicPluralRules
+com.fleetcontrol.domain.DashboardTest  -  2 tests, 0 not passed
+    ok  dashboardAddsOnlyPerVehicleDeltas
+    ok  licenceAlertIncludesExpiredTodayAndThirtyDaysButNotThirtyOneDaysOrMissing
+com.fleetcontrol.domain.DriverAccountTest  -  5 tests, 0 not passed
+    ok  negativeBalanceMeansHeOwes
+    ok  salaryAndBonusAddAdvanceAndDeductionSubtract
+    ok  ledgerEffectSigns
+    ok  custodyIsSeparateFromDue
+    ok  leaveBalanceSubtractsUsedDays
+com.fleetcontrol.domain.FuelPriceCheckTest  -  4 tests, 0 not passed
+    ok  the fill itself is not part of its own average
+    ok  excess is only when price is above the reference
+    ok  average is weighted by litres
+    ok  unusual is more than twenty percent away from the average
+com.fleetcontrol.domain.ShiftReportTest  -  4 tests, 0 not passed
+    ok  openBreakCountsUpToNow
+    ok  breaksAreExcludedFromWorkedTime
+    ok  noBreaksMeansFullDuration
+    ok  durationTextIsReadable
+com.fleetcontrol.domain.VehicleSpendTest  -  5 tests, 0 not passed
+    ok  consumption and cost per km
+    ok  out of range is ignored and general expense is not charged to a vehicle
+    ok  fuel total rounds to piasters
+    ok  fuel and expenses add up per vehicle
+    ok  empty month gives no rows
 ======================================================================
-TOTAL: 63 tests, 0 failed
+Tests run: 66
 BUILD SUCCESSFUL
 rc=0
