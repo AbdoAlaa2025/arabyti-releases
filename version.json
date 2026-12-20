@@ -1,9 +1,1 @@
-{
-  "versionCode": 57,
-  "versionName": "0.3.49",
-  "apkUrl": "https://github.com/AbdoAlaa2025/arabyti-releases/releases/download/v0.3.49/Arabyti-0.3.49.apk",
-  "sha256": "bedbbe3504b32642b809f8737c9ccdcfba1b935035fc97f22b1ec3f7ea7f7562",
-  "sizeBytes": 9636946,
-  "publishedAt": "2026-12-20T08:07:49Z",
-  "notes": "شاشة التحديثات + فحص يدوي بيتخطى الست ساعات + حفظ ثابت في شاشة العربية + سطر سبب الزرار المعطّل + «ديسمبر 2026»"
-}
+{"versionCode": 57, "versionName": "0.3.49", "publishedAt": "2026-12-20T08:07:49Z", "sha256": "bedbbe3504b32642b809f8737c9ccdcfba1b935035fc97f22b1ec3f7ea7f7562", "sizeBytes": 9636946, "apkUrl": "https://github.com/AbdoAlaa2025/arabyti-releases/releases/download/v0.3.49/Arabyti-0.3.49-signed.apk", "notes": "شاشة التحديثات + فحص يدوي بيتخطى الست ساعات + حفظ ثابت في شاشة العربية + سطر سبب الزرار المعطّل + «ديسمبر 2026»"}
