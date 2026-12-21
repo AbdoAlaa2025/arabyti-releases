@@ -153,6 +153,15 @@ PYEOF
         sleep 1
       done
       ;;
+    # tab — ينقل التركيز للحقل اللي بعده (من غير دوس على لافتة ممكن تكون مغطاة بالكيبورد)
+    tab) adb shell input keyevent 61 < /dev/null ;;
+    # typecur:قيمة — يكتب في الحقل اللي عليه التركيز دلوقتي
+    typecur:*)
+      adb shell input text "${step#typecur:}" < /dev/null
+      sleep 1
+      ;;
+    # hidekb — يقفل الكيبورد من غير ما يطلع من الشاشة (ESC مش BACK)
+    hidekb) adb shell input keyevent 111 < /dev/null; sleep 1 ;;
     shot:*) shot "${step#shot:}" ;;
     sleep*) ${step} ;;
     *) adb shell $step < /dev/null ;;
