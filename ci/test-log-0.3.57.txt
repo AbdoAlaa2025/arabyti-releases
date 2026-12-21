@@ -1,0 +1,13 @@
+== release unit tests (local proof mode) — variant release
+cmd: ./gradlew :app:testReleaseUnitTest :data:testReleaseUnitTest --no-daemon --max-workers=1 --offline
+date: 2026-12-21T18:29:25Z
+
+BUILD SUCCESSFUL in 1m 52s
+74 actionable tasks: 8 executed, 66 up-to-date
+
+Tests run: 41, Failures: 0, Errors: 0, Skipped: 0
+app suite files: 4 · data suite files: 17
+
+== build
+w: Detected multiple Kotlin daemon sessions at 
+BUILD SUCCESSFUL in 4m 57s
