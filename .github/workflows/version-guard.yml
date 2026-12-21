@@ -1,0 +1,71 @@
+name: version-guard
+
+# حارس النسخة — يتشغّل على أي APK منشور قبل ما تعتبره خلص.
+# بيقارن رقم المانيفست الحقيقي جوه الـAPK بالرقم اللي التطبيق نفسه بيقراه،
+# وبالرقم اللي الفيد بيعلن عنه. أي فرق = التطبيق بيعرض تحديث على طول وبيعيد
+# التنزيل كل مرة (حصل في نيو زي والإعلانات).
+#
+# الأداة: https://github.com/AbdoAlaa2025/update-notify-proof/blob/main/tools/version_audit.py
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: "لينك الـAPK المنشور"
+        required: true
+        default: "https://github.com/AbdoAlaa2025/arabyti-releases/releases/download/v0.3.50/Arabyti-0.3.50.apk"
+      feed_url:
+        description: "لينك ملف التحديث (اختياري) — لو اتحط، رقمه بيتقارن برقم الـAPK"
+        required: false
+        default: ""
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: AbdoAlaa2025/update-notify-proof
+          path: guard
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: فحص الـAPK
+        env:
+          APK_URL: ${{ inputs.apk_url }}
+          FEED_URL: ${{ inputs.feed_url }}
+        run: |
+          set -euo pipefail
+          python3 guard/tools/version_audit.py "$APK_URL"
+      - name: الفيد مقابل الـAPK
+        if: inputs.feed_url != ''
+        env:
+          APK_URL: ${{ inputs.apk_url }}
+          FEED_URL: ${{ inputs.feed_url }}
+        run: |
+          set -euo pipefail
+          python3 - "$APK_URL" "$FEED_URL" <<'PYEOF'
+          import json, sys, urllib.request
+          apk, feed = sys.argv[1], sys.argv[2]
+          sys.path.insert(0, 'guard/tools')
+          from version_audit import load_apk, manifest_info
+          z, _ = load_apk(apk)
+          real = manifest_info(z.read('AndroidManifest.xml'))
+          d = json.loads(urllib.request.urlopen(
+              urllib.request.Request(feed, headers={'User-Agent': 'curl/8'}), timeout=60).read())
+          fc = d.get('versionCode', d.get('version_code'))
+          fn = d.get('versionName', d.get('version_name', d.get('version')))
+          print(f"feed     versionName={fn} versionCode={fc}")
+          print(f"apk      versionName={real.get('versionName')} versionCode={real.get('versionCode')}")
+          bad = []
+          if fc is not None and int(fc) != int(real['versionCode']):
+              bad.append(f'feed says {fc}, the APK is {real["versionCode"]}')
+          if fn and str(fn) != str(real.get('versionName')):
+              bad.append(f'feed says {fn}, the APK is {real.get("versionName")}')
+          if bad:
+              print('MISMATCH — the feed does not describe the published APK:')
+              for b in bad:
+                  print('  - ' + b)
+              sys.exit(1)
+          print('OK — the feed describes the published APK.')
+          PYEOF
