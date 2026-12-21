@@ -1,0 +1,9 @@
+== release unit tests (local proof mode) — variant release
+cmd: ./gradlew :app:testReleaseUnitTest :data:testReleaseUnitTest --no-daemon --max-workers=1 --offline
+date: 2026-12-21T19:05:42Z
+
+BUILD SUCCESSFUL in 2m 19s
+74 actionable tasks: 9 executed, 65 up-to-date
+
+Tests run: 43, Failures: 0, Errors: 0, Skipped: 0
+includes new OwnerRepairScopeTest (2 cases: sole-member personal workspace repaired; driver alone in company org keeps DRIVER)
