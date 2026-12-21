@@ -120,6 +120,19 @@ echo "${WALK:-}" | tr ';' '\n' | while read -r step; do
         echo "ASSERT FAILED: $want"
       fi
       ;;
+    # type:لافتة=قيمة — يدوس ويكتب على طول من غير أي مسح (الحقول في المشوار بتبدأ فاضية،
+    # والمسح هو اللي كان بيضيّع القيمة في أول شاشة).
+    type:*)
+      spec="${step#type:}"
+      label="${spec%%=*}"
+      value="${spec#*=}"
+      tap_text "$label"
+      sleep 2
+      adb shell input text "$value" < /dev/null
+      sleep 2
+      dump_ui
+      if grep -q "text=\"[^\"]*$value" /tmp/ui.xml 2>/dev/null; then echo "typed '$label' = $value"; else echo "TYPE CHECK FAILED: '$label' = $value"; fi
+      ;;
     shot:*) shot "${step#shot:}" ;;
     sleep*) ${step} ;;
     *) adb shell $step < /dev/null ;;
