@@ -30,7 +30,19 @@ for m in re.finditer(r'text="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]
         break
 PY
 
+# يستنى العنصر يظهر في شجرة الواجهة (بدل sleep أعمى) — المحاكي البطيء بيخلي التوقيت مش مضمون.
+wait_text() {
+  local want="$1" tries="${2:-12}"
+  for _ in $(seq 1 "$tries"); do
+    dump_ui
+    if python3 /tmp/find_text.py "$want" >/dev/null 2>&1; then return 0; fi
+    sleep 1
+  done
+  return 1
+}
+
 tap_text() {
+  wait_text "$1" || true
   dump_ui
   local coords
   coords=$(python3 /tmp/find_text.py "$1" 2>/dev/null)
@@ -57,6 +69,18 @@ fill_field() {
   dump_ui
   if grep -q "text=\"[^\"]*$value" /tmp/ui.xml 2>/dev/null; then
     echo "filled '$label' = $value"
+    return 0
+  fi
+  # محاولة تانية واحدة بس: مسح كامل وإعادة كتابة.
+  echo "FILL RETRY: '$label' = $value"
+  tap_text "$label"
+  adb shell input keyevent 123 < /dev/null
+  for _ in 1 2 3 4 5 6 7 8; do adb shell input keyevent 67 < /dev/null; done
+  adb shell input text "$value" < /dev/null
+  sleep 1
+  dump_ui
+  if grep -q "text=\"[^\"]*$value" /tmp/ui.xml 2>/dev/null; then
+    echo "filled (retry) '$label' = $value"
   else
     echo "FILL CHECK FAILED: '$label' = $value"
   fi
