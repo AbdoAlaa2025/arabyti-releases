@@ -1,0 +1,51 @@
+Arabyti 0.3.53 (vc61) — release unit tests (app logic + data layer)
+command: ./gradlew :app:testReleaseUnitTest :data:testReleaseUnitTest --no-daemon --max-workers=1 --offline
+
+com.fleetcontrol.app.BackupRoundTripTest > wrongPasswordLeavesDataUntouched PASSED
+com.fleetcontrol.app.BackupRoundTripTest > exportThenWipeThenRestoreBringsEverythingBack PASSED
+com.fleetcontrol.app.CameraReturnTest > cameraReturnKeepsShiftFormAndPhoto PASSED
+com.fleetcontrol.app.MonthlyReportTest > monthTotalsAddFuelAndExpensesAndNeverMixThem PASSED
+com.fleetcontrol.app.MonthlyReportTest > expensesOutsideTheMonthAndOnOtherCarsStayOut PASSED
+com.fleetcontrol.app.MonthlyReportTest > emptyMonthIsAllZeros PASSED
+com.fleetcontrol.app.ShiftPhotoTest > compressionFitsTarget PASSED
+com.fleetcontrol.app.ShiftPhotoTest > stampingAddsTextBandAndKeepsSize PASSED
+com.fleetcontrol.app.ShiftRecreateTest > shiftFormSurvivesRecreate PASSED
+com.fleetcontrol.app.UpdateCheckerTest > manifest without checksum is still an available update PASSED
+com.fleetcontrol.app.UpdateCheckerTest > up to date is distinct from failed PASSED
+com.fleetcontrol.app.UpdateCheckerTest > malformed response is a failed check PASSED
+com.fleetcontrol.app.UpdateCheckerTest > olderRemoteIsNotOffered PASSED
+com.fleetcontrol.app.UpdateCheckerTest > malformedResponseIsIgnored PASSED
+com.fleetcontrol.app.UpdateCheckerTest > network failure is a failed check not an up-to-date answer PASSED
+com.fleetcontrol.app.UpdateCheckerTest > manifest with checksum verifies it PASSED
+com.fleetcontrol.app.UpdateCheckerTest > sameVersionIsNotOffered PASSED
+com.fleetcontrol.app.UpdateCheckerTest > networkFailureLeavesAppAlone PASSED
+com.fleetcontrol.app.UpdateCheckerTest > newerVersionIsOffered PASSED
+com.fleetcontrol.data.DatabaseGuardTest > approvesOnlyWithMatchingAuditAndLocksOdometerAndExpense PASSED
+com.fleetcontrol.data.DatabaseGuardTest > auditIsAppendOnlyAndActorIsMember PASSED
+com.fleetcontrol.data.DriverMemberRecordTest > driverMemberGetsDriverRecordAndOldOnesAreRepaired PASSED
+com.fleetcontrol.data.FuelPermissionTest > driverFuelIsScopedToAssignedVehicleAndOwnFills PASSED
+com.fleetcontrol.data.GeneralExpenseTest > generalExpenseWithoutVehicleIsSaved PASSED
+com.fleetcontrol.data.MigrationChainTest > versionTwoDatabaseOpensStraightOnTheNewestSchema PASSED
+com.fleetcontrol.data.MigrationFiveToSixTest > fuelFillsSurviveTheReferencePriceColumn PASSED
+com.fleetcontrol.data.MigrationFourToFiveTest > fuelFillsSurviveTheReferencePriceColumn PASSED
+com.fleetcontrol.data.MigrationThreeToFourTest > realVersionTwoDatabaseKeepsItsDataAfterUpgrade PASSED
+com.fleetcontrol.data.MigrationTwoToThreeTest > realVersionTwoDatabaseKeepsItsDataAfterUpgrade PASSED
+com.fleetcontrol.data.OdometerPersistenceTest > vehicleDriverAndTwoReadingsSurviveCloseAndReopen PASSED
+com.fleetcontrol.data.OdometerPersistenceTest > correctionKeepsOriginalPhysicalRowButOnlyReplacementCounts PASSED
+com.fleetcontrol.data.OwnerVehicleSetupTest > firstOwnerStartingMeterDriverAndPhoneChangeKeepLocalData PASSED
+com.fleetcontrol.data.PasswordResetTest > unknownNumberIsRejectedAndDoesNotTouchAnything PASSED
+com.fleetcontrol.data.PasswordResetTest > ownerCanResetPasswordLocallyAndDataStays PASSED
+com.fleetcontrol.data.ShiftAdminCloseTest > ownerCancelsShiftAndItIsKeptNotDeleted PASSED
+com.fleetcontrol.data.ShiftAdminCloseTest > ownerClosesAnyShiftWithoutPhotoOrReading PASSED
+com.fleetcontrol.data.ShiftAdminCloseTest > driverCannotCloseWithoutReadingOrCancel PASSED
+com.fleetcontrol.data.ShiftCloseRuleTest > driverCannotCloseEarlyButManagerCan PASSED
+com.fleetcontrol.data.ShiftFlowTest > staleOpenShiftIsAutoClosedAsSuspect PASSED
+com.fleetcontrol.data.ShiftFlowTest > shiftComputesDistanceAndBlocksSecondOpenShift PASSED
+com.fleetcontrol.data.TwoFillsTest > twoFillsInARowBothPersist PASSED
+com.fleetcontrol.data.VehiclePersistenceTest > addDriverCloseRoomOpenAgainAndReadDriverList PASSED
+com.fleetcontrol.data.VehiclePersistenceTest > addVehicleCloseRoomOpenAgainAndReadItsList PASSED
+
+Tests run: 43, Failures: 0, Errors: 0, Skipped: 0
+
+BUILD SUCCESSFUL
+rc=0
