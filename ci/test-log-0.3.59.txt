@@ -1,0 +1,8 @@
+== release unit tests (local proof mode) — variant release
+cmd: ./gradlew :app:testReleaseUnitTest :data:testReleaseUnitTest
+date: 2026-12-21T19:43:18Z
+
+BUILD SUCCESSFUL in 1m 56s
+
+Tests run: 46, Failures: 0, Errors: 0, Skipped: 0
+includes ShiftCameraGateTest (3) and OwnerRepairScopeTest (2)
