@@ -1,0 +1,7 @@
+== release unit tests (local proof mode) — variant release
+cmd: ./gradlew :app:testReleaseUnitTest :data:testReleaseUnitTest
+date: 2026-12-21T22:30:23Z
+
+BUILD SUCCESSFUL in 2m 24s
+
+Tests run: 46, Failures: 0, Errors: 0, Skipped: 0
