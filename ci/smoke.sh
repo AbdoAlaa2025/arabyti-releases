@@ -86,6 +86,10 @@ fill_field() {
   fi
 }
 
+# دايالوج «التطبيق مش بيستجيب» بتاع اللانشر بياخد الفوكس ويوقف كل اللمسات بعديه.
+adb shell settings put global hide_error_dialogs 1 < /dev/null || true
+adb shell settings put secure long_press_timeout 1500 < /dev/null || true
+
 adb install -r app.apk || { echo "INSTALL FAILED"; exit 1; }
 
 A="${ACT:-}"
