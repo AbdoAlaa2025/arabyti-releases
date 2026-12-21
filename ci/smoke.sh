@@ -135,7 +135,23 @@ echo "${WALK:-}" | tr ';' '\n' | while read -r step; do
       adb shell input text "$value" < /dev/null
       sleep 2
       dump_ui
-      if grep -q "text=\"[^\"]*$value" /tmp/ui.xml 2>/dev/null; then echo "typed '$label' = $value"; else echo "TYPE CHECK FAILED: '$label' = $value"; fi
+      # الأرقام ممكن تتعرض عربية (٠١٢…) — بنقارن بعد توحيد الأرقام.
+      norm=$(python3 - "$value" <<'PYEOF'
+import sys
+v=sys.argv[1]
+print(''.join(str('٠١٢٣٤٥٦٧٨٩'.index(c)) if c in '٠١٢٣٤٥٦٧٨٩' else c for c in v))
+PYEOF
+)
+      if grep -q "text=\"[^\"]*\($value\|$norm\)" /tmp/ui.xml 2>/dev/null; then echo "typed '$label' = $value"; else echo "TYPE CHECK FAILED: '$label' = $value"; fi
+      ;;
+    # scroll:نص — يمرّر لتحت لحد ما العنصر يبان (الشاشات الطويلة)
+    scroll:*)
+      for _ in 1 2 3 4 5 6; do
+        dump_ui
+        if python3 /tmp/find_text.py "${step#scroll:}" >/dev/null 2>&1; then echo "visible: ${step#scroll:}"; break; fi
+        adb shell input swipe 540 1800 540 900 300 < /dev/null
+        sleep 1
+      done
       ;;
     shot:*) shot "${step#shot:}" ;;
     sleep*) ${step} ;;
