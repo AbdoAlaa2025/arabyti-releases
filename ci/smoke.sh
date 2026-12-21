@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 # تثبيت APK على المحاكي، فتحه، تمشية الشاشات، وتصوير كل شاشة.
 # المتغيرات: PKG (اسم الباكدج) · ACT (النشاط، اختياري) · WALK (خطوات مفصولة بـ ;)
+# خطوات مدعومة:
+#   tap:نص            يدوس على عنصر بالنص
+#   form:لافتة=قيمة|لافتة=قيمة   يملّى حقول بالترتيب من غير ما يقفل الشاشة بمفتاح الرجوع
+#   assert:نص         يفشل اللوج لو النص مش موجود على الشاشة
+#   shot:اسم          لقطة باسم مخصص
+#   sleep N / أي أمر adb خام
 set -u
 
 shot() {
@@ -9,18 +15,7 @@ shot() {
   echo "shot $1"
 }
 
-tap_text() {
-  adb shell uiautomator dump /sdcard/ui.xml < /dev/null >/dev/null 2>&1
-  adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1
-  local coords
-  coords=$(python3 /tmp/find_text.py "$1" 2>/dev/null)
-  if [ -n "$coords" ]; then
-    adb shell input tap $coords < /dev/null
-    echo "tap '$1' at $coords"
-  else
-    echo "NOT FOUND: $1"
-  fi
-}
+dump_ui() { adb shell uiautomator dump /sdcard/ui.xml < /dev/null >/dev/null 2>&1; adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1; }
 
 cat > /tmp/find_text.py <<'PY'
 import re, sys, io
@@ -34,6 +29,38 @@ for m in re.finditer(r'text="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]
         print((int(m.group(2)) + int(m.group(4))) // 2, (int(m.group(3)) + int(m.group(5))) // 2)
         break
 PY
+
+tap_text() {
+  dump_ui
+  local coords
+  coords=$(python3 /tmp/find_text.py "$1" 2>/dev/null)
+  if [ -n "$coords" ]; then
+    adb shell input tap $coords < /dev/null
+    echo "tap '$1' at $coords"
+  else
+    echo "NOT FOUND: $1"
+  fi
+}
+
+# حقل واحد: يدوس اللافتة، يمسح اللي موجود (بدون مفتاح رجوع — ده اللي كان بيطلع من الشاشة)،
+# ويكتب القيمة، ويتأكد إنها ظهرت فعلًا في شجرة الواجهة.
+fill_field() {
+  local label="$1" value="$2"
+  tap_text "$label"
+  sleep 1
+  adb shell input keyevent 123 < /dev/null   # KEYCODE_MOVE_END
+  for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do
+    adb shell input keyevent 67 < /dev/null  # KEYCODE_DEL
+  done
+  adb shell input text "$value" < /dev/null
+  sleep 1
+  dump_ui
+  if grep -q "text=\"[^\"]*$value" /tmp/ui.xml 2>/dev/null; then
+    echo "filled '$label' = $value"
+  else
+    echo "FILL CHECK FAILED: '$label' = $value"
+  fi
+}
 
 adb install -r app.apk || { echo "INSTALL FAILED"; exit 1; }
 
@@ -52,18 +79,25 @@ echo "${WALK:-}" | tr ';' '\n' | while read -r step; do
   [ -z "$step" ] && continue
   case "$step" in
     tap:*) tap_text "${step#tap:}" ;;
-    # field:اللافتة=القيمة — يدوس الحقل، يكتب القيمة، ويقفل الكيبورد قبل الحقل اللي بعده.
-    # من غير قفل الكيبورد، الكتابة التانية بتروح على نفس الحقل (الكيبورد بيغطي الحقل اللي بعده).
-    field:*)
-      spec="${step#field:}"
-      label="${spec%%=*}"
-      value="${spec#*=}"
-      tap_text "$label"
-      sleep 1
-      adb shell input text "$value" < /dev/null
-      sleep 1
-      adb shell input keyevent 4 < /dev/null
+    form:*)
+      spec="${step#form:}"
+      IFS='|' read -ra pairs <<< "$spec"
+      for p in "${pairs[@]}"; do
+        fill_field "${p%%=*}" "${p#*=}"
+        sleep 1
+      done
       ;;
+    assert:*)
+      want="${step#assert:}"
+      dump_ui
+      if grep -q "text=\"[^\"]*$want" /tmp/ui.xml 2>/dev/null; then
+        echo "ASSERT OK: $want"
+      else
+        echo "ASSERT FAILED: $want"
+      fi
+      ;;
+    shot:*) shot "${step#shot:}" ;;
+    sleep*) ${step} ;;
     *) adb shell $step < /dev/null ;;
   esac
   sleep 3
