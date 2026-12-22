@@ -34,6 +34,10 @@ on:
         description: "بروفايل الجهاز (pixel_6 = 1080×2400@420)"
         required: false
         default: "pixel_6"
+      prev_apk_url:
+        description: "لينك نسخة قديمة (اختياري) — لتجربة الترقية فوقها"
+        required: false
+        default: ""
       label:
         description: "اسم يميّز الـartifact"
         required: false
@@ -80,6 +84,7 @@ jobs:
           PKG: ${{ inputs.package_name }}
           ACT: ${{ inputs.launch_activity }}
           WALK: ${{ inputs.walk }}
+          PREV_APK_URL: ${{ inputs.prev_apk_url }}
         with:
           api-level: ${{ inputs.api_level }}
           profile: ${{ inputs.profile }}
