@@ -90,6 +90,19 @@ fill_field() {
 adb shell settings put global hide_error_dialogs 1 < /dev/null || true
 adb shell settings put secure long_press_timeout 1500 < /dev/null || true
 
+# ترقية فوق نسخة قديمة: نثبّت القديمة الأول، وبعدها نركّب الجديدة فوقها بـ-r.
+# الدليل هو ناتج adb بالحرف — نجاح أو رسالة الفشل.
+if [ -n "${PREV_APK_URL:-}" ]; then
+  echo "== upgrade proof: installing previous build first"
+  curl -fsSL -o prev.apk "$PREV_APK_URL"
+  sha256sum prev.apk
+  adb install -r prev.apk || { echo "PREV INSTALL FAILED"; exit 1; }
+  adb shell dumpsys package "$PKG" | grep -E "versionCode|versionName" | head -3
+  echo "== now installing new build over it"
+  adb install -r app.apk 2>&1 | tee install-new.txt || { echo "UPGRADE INSTALL FAILED"; }
+  adb shell dumpsys package "$PKG" | grep -E "versionCode|versionName" | head -3
+  echo "== upgrade proof done"
+fi
 adb install -r app.apk || { echo "INSTALL FAILED"; exit 1; }
 
 A="${ACT:-}"
