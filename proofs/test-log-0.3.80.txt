@@ -1,0 +1,7 @@
+== release unit tests (local proof mode) — variant release, noMinify
+cmd: ./gradlew :app:testReleaseUnitTest :data:testReleaseUnitTest -PnoMinify
+date: 2026-12-22T05:40:56Z
+
+BUILD SUCCESSFUL in 2m 2s
+
+Tests run: 79, Failures: 0, Errors: 0, Skipped: 0
