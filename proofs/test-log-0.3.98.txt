@@ -1,0 +1,9 @@
+arabyit 0.3.98 — release test run
+date: 2026-12-22T20:06:13Z
+command: ./gradlew :app:testReleaseUnitTest :data:testReleaseUnitTest :domain:test -PnoMinify
+BUILD SUCCESSFUL in 1m 3s
+app/build/test-results/testReleaseUnitTest tests=61 failures=0
+data/build/test-results/testReleaseUnitTest tests=39 failures=0
+domain/build/test-results/test tests=40 failures=0
+TOTAL: 140 tests completed, 0 failed
+TESTS_RC=0
