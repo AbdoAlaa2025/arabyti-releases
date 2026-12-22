@@ -2,6 +2,9 @@ name: apk-smoke
 
 # تجربة أي APK على محاكي أندرويد حقيقي (KVM) وتصوير الشاشات.
 # مدخلات: لينك APK عام + اسم الباكدج + المشوار اللي عايز تمشيه.
+permissions:
+  contents: read
+
 on:
   workflow_dispatch:
     inputs:
