@@ -57,7 +57,7 @@ It will be removed in version 9.0 of the Android Gradle plugin.
 > Task :app:hiltAggregateDepsRelease UP-TO-DATE
 > Task :app:hiltJavaCompileRelease UP-TO-DATE
 > Task :app:transformReleaseClassesWithAsm UP-TO-DATE
-> Task :app:bundleReleaseClassesToRuntimeJar
+> Task :app:bundleReleaseClassesToRuntimeJar UP-TO-DATE
 > Task :app:mergeReleaseShaders UP-TO-DATE
 > Task :app:compileReleaseShaders NO-SOURCE
 > Task :app:generateReleaseAssets UP-TO-DATE
@@ -67,20 +67,20 @@ It will be removed in version 9.0 of the Android Gradle plugin.
 > Task :data:mergeReleaseAssets UP-TO-DATE
 > Task :app:mergeReleaseAssets UP-TO-DATE
 > Task :app:preReleaseUnitTestBuild UP-TO-DATE
-> Task :app:packageReleaseUnitTestForUnitTest
-> Task :app:generateReleaseUnitTestConfig
+> Task :app:packageReleaseUnitTestForUnitTest UP-TO-DATE
+> Task :app:generateReleaseUnitTestConfig UP-TO-DATE
 > Task :app:processReleaseJavaRes UP-TO-DATE
-> Task :app:bundleReleaseClassesToCompileJar
-> Task :app:kspReleaseUnitTestKotlin
-> Task :app:compileReleaseUnitTestKotlin
+> Task :app:bundleReleaseClassesToCompileJar UP-TO-DATE
+> Task :app:kspReleaseUnitTestKotlin UP-TO-DATE
+> Task :app:compileReleaseUnitTestKotlin UP-TO-DATE
 > Task :app:javaPreCompileReleaseUnitTest UP-TO-DATE
 > Task :app:compileReleaseUnitTestJavaWithJavac NO-SOURCE
 > Task :app:hiltAggregateDepsReleaseUnitTest UP-TO-DATE
 > Task :app:hiltJavaCompileReleaseUnitTest NO-SOURCE
 > Task :app:processReleaseUnitTestJavaRes UP-TO-DATE
-> Task :app:transformReleaseUnitTestClassesWithAsm
+> Task :app:transformReleaseUnitTestClassesWithAsm UP-TO-DATE
 > Task :data:processReleaseJavaRes UP-TO-DATE
-> Task :app:testReleaseUnitTest
+> Task :app:testReleaseUnitTest UP-TO-DATE
 > Task :data:generateReleaseUnitTestAssets UP-TO-DATE
 > Task :data:preReleaseUnitTestBuild UP-TO-DATE
 > Task :data:mergeReleaseUnitTestAssets UP-TO-DATE
@@ -93,16 +93,21 @@ It will be removed in version 9.0 of the Android Gradle plugin.
 > Task :data:processReleaseUnitTestResources UP-TO-DATE
 > Task :data:packageReleaseUnitTestForUnitTest UP-TO-DATE
 > Task :data:generateReleaseUnitTestConfig UP-TO-DATE
-> Task :data:kspReleaseUnitTestKotlin
-> Task :data:compileReleaseUnitTestKotlin
+> Task :data:kspReleaseUnitTestKotlin UP-TO-DATE
+> Task :data:compileReleaseUnitTestKotlin UP-TO-DATE
 > Task :data:javaPreCompileReleaseUnitTest UP-TO-DATE
 > Task :data:compileReleaseUnitTestJavaWithJavac NO-SOURCE
 > Task :data:hiltAggregateDepsReleaseUnitTest UP-TO-DATE
 > Task :data:hiltJavaCompileReleaseUnitTest NO-SOURCE
 > Task :data:processReleaseUnitTestJavaRes UP-TO-DATE
-> Task :data:transformReleaseUnitTestClassesWithAsm
-> Task :data:testReleaseUnitTest
+> Task :data:transformReleaseUnitTestClassesWithAsm UP-TO-DATE
+> Task :data:testReleaseUnitTest UP-TO-DATE
+> Task :domain:compileTestKotlin
+> Task :domain:compileTestJava NO-SOURCE
+> Task :domain:processTestResources NO-SOURCE
+> Task :domain:testClasses UP-TO-DATE
+> Task :domain:test
 
-BUILD SUCCESSFUL in 3m 44s
-74 actionable tasks: 12 executed, 62 up-to-date
-Tests run: 87, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESSFUL in 2m 5s
+76 actionable tasks: 2 executed, 74 up-to-date
+Tests run: 127, Failures: 0, Errors: 0, Skipped: 0
