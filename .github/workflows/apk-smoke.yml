@@ -8,6 +8,10 @@ on:
       apk_url:
         description: "لينك مباشر وعام للـAPK"
         required: true
+      apk_asset_id:
+        description: "asset id (اختياري) — التنزيل عبر API بالتوكين، أضمن من اللينك العام"
+        required: false
+        default: ""
       package_name:
         description: "اسم الباكدج (مثال com.aladdinadv.daleel)"
         required: true
@@ -54,8 +58,16 @@ jobs:
       - name: نزّل الـAPK
         env:
           APK_URL: ${{ inputs.apk_url }}
+          APK_ASSET_ID: ${{ inputs.apk_asset_id }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
         run: |
-          curl -fsSL -o app.apk "$APK_URL"
+          if [ -n "$APK_ASSET_ID" ]; then
+            echo "download via API asset $APK_ASSET_ID"
+            curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/octet-stream" -o app.apk "https://api.github.com/repos/$REPO/releases/assets/$APK_ASSET_ID"
+          else
+            curl -fsSL -o app.apk "$APK_URL"
+          fi
           ls -l app.apk
           sha256sum app.apk | tee sha.txt
 
