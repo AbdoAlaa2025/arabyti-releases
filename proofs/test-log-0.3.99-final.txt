@@ -1,0 +1,13 @@
+# سجل تستات عربيتي 0.3.99 (vc107)
+# الشجرة: fleet-control-ai@cb3a644 · بناء وتست محلي · TESTS_RC=0
+# تستات اللقطات (Robolectric + Compose) بتتشغل في سويت منفصلة، ومش داخلة في الرقم ده.
+
+== app:testReleaseUnitTest -PnoMinify
+BUILD SUCCESSFUL in 1m 12s
+
+== data:testReleaseUnitTest + domain:test
+BUILD SUCCESSFUL in 35s
+(نتايج الـXML: data 39 · domain 40 · صفر فشل)
+
+Tests run: 140, Failures: 0, Errors: 0, Skipped: 0
+  app: 61 · data: 39 · domain: 40
