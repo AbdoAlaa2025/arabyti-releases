@@ -114,8 +114,9 @@ timeout 90 adb shell am start -W -n "$A" || true
 sleep 10
 shot 00-launch
 
+run_walk() {
 i=1
-echo "${WALK:-}" | tr ';' '\n' | while read -r step; do
+echo "${1:-}" | tr ';' '\n' | while read -r step; do
   step=$(echo "$step" | sed 's/^ *//; s/ *$//')
   [ -z "$step" ] && continue
   case "$step" in
@@ -183,6 +184,22 @@ PYEOF
   shot "$(printf '%02d' "$i")-step"
   i=$((i + 1))
 done
+}
+run_walk "${WALK:-}"
+
+# تثبيت نسخة تانية فوق الأولى (تجربة تحديث) والمشوار التاني — جوه نفس خطوة المحاكي،
+# لأن المحاكي بيتقفل بعد ما الخطوة تخلص.
+if [ -n "${SECOND_APK_URL:-}" ]; then
+  echo "== تثبيت الـAPK التاني فوق الأول"
+  curl -fsSL -o second.apk "$SECOND_APK_URL" || { echo "SECOND DOWNLOAD FAILED"; exit 1; }
+  sha256sum second.apk | tee second-sha.txt
+  timeout 240 adb install -r second.apk || { echo "SECOND INSTALL FAILED"; exit 1; }
+  echo "== التحديث اتثبت فوق القديم"
+  sleep 5
+  timeout 90 adb shell am start -W -n "$A" >/dev/null 2>&1 || true
+  sleep 8
+  run_walk "${WALK2:-}"
+fi
 
 echo "WALK DONE"
 echo "== focus"
