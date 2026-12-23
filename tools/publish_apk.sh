@@ -1,4 +1,15 @@
 #!/usr/bin/env bash
+# ⚠️ غير مستخدم — ومتستعملوش زي ما هو.
+#
+# مفيش أي workflow ولا سكربت في الريبو ده بينادي الملف ده (اتأكدنا ٢٣ ديسمبر ٢٠٢٦).
+#
+# العيب اللي جواه: سطر إنشاء الإصدار بيكتب الجسم بالحرف
+#     gh release create "$TAG" ... --notes "release $TAG"
+# يعني المستخدم بيفتح شاشة «الجديد في النسخة» ويلاقي «release vX.Y.Z» أو لا شيء.
+#
+# لو رجعت استخدمته: استخدم بوابة وصف (tools/notes_gate.py من release-registry) و
+# --notes-file بملف وصف عربي حقيقي، وgh release edit --notes-file لو الإصدار موجود.
+#
 # publish_apk.sh — مسار النشر الوحيد المسموح.
 #
 #   LOG_URL=https://... TESTS_CMD="./gradlew :app:testReleaseUnitTest -PnoMinify" \
