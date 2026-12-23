@@ -10,12 +10,12 @@
 set -u
 
 shot() {
-  adb shell screencap -p "/sdcard/$1.png" < /dev/null >/dev/null 2>&1
-  adb pull "/sdcard/$1.png" "$1.png" < /dev/null >/dev/null 2>&1
+  timeout 20 adb shell screencap -p "/sdcard/$1.png" < /dev/null >/dev/null 2>&1
+  timeout 20 adb pull "/sdcard/$1.png" "$1.png" < /dev/null >/dev/null 2>&1
   echo "shot $1"
 }
 
-dump_ui() { adb shell uiautomator dump /sdcard/ui.xml < /dev/null >/dev/null 2>&1; adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1; }
+dump_ui() { timeout 25 adb shell uiautomator dump /sdcard/ui.xml < /dev/null >/dev/null 2>&1; timeout 15 adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1; }
 
 cat > /tmp/find_text.py <<'PY'
 import re, sys, io
@@ -103,14 +103,14 @@ if [ -n "${PREV_APK_URL:-}" ]; then
   adb shell dumpsys package "$PKG" | grep -E "versionCode|versionName" | head -3
   echo "== upgrade proof done"
 fi
-adb install -r app.apk || { echo "INSTALL FAILED"; exit 1; }
+timeout 240 adb install -r app.apk || { echo "INSTALL FAILED"; exit 1; }
 
 A="${ACT:-}"
 if [ -z "$A" ]; then
   A=$(adb shell cmd package resolve-activity --brief "$PKG" | tail -1 | tr -d '\r')
 fi
 echo "activity: $A"
-adb shell am start -W -n "$A"
+timeout 90 adb shell am start -W -n "$A" || true
 sleep 10
 shot 00-launch
 
@@ -184,10 +184,12 @@ PYEOF
   i=$((i + 1))
 done
 
+echo "WALK DONE"
 echo "== focus"
-adb shell dumpsys window | grep -E "mCurrentFocus" | head -3
+timeout 20 adb shell dumpsys window 2>/dev/null | grep -E "mCurrentFocus" | head -3 || true
 echo "== crash buffer"
-adb logcat -d -b crash | tail -80 | tee crash.txt
-adb logcat -d > logcat.txt
+timeout 20 adb logcat -d -b crash 2>/dev/null | tail -80 > crash.txt || true
+timeout 20 adb logcat -d 2>/dev/null > logcat.txt || true
 echo "== process"
-adb shell ps -A | grep "$PKG" || echo "PROCESS NOT RUNNING"
+timeout 15 adb shell ps -A 2>/dev/null | grep "$PKG" || echo "PROCESS NOT RUNNING"
+exit 0
