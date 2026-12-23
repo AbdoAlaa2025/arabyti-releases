@@ -1,9 +1,9 @@
 {
-  "versionCode": 107,
-  "versionName": "0.3.99",
-  "publishedAt": "2026-12-23T09:32:00Z",
-  "sha256": "f7a886828e62a32c453553f2950feba894b62d36ad72af95be47e0383aec5aff",
-  "sizeBytes": 12184724,
-  "apkUrl": "https://github.com/AbdoAlaa2025/arabyti-releases/releases/download/v0.3.99/Arabyti-0.3.99.apk",
-  "notes": "الرئيسية بقت على الهوية الداكنة: كحلي غامق وكروت أغمق وذهبي على الأرقام والمؤشرات، والنصوص بخط أوضح للعربي.\nكارت العربية بقى بصورة حقيقية، ومخطط المصاريف ومخطط الكيلومترات بقوا من بياناتك الحقيقية."
+ "versionCode": 108,
+ "versionName": "0.3.100",
+ "publishedAt": "2026-12-23T16:28:58Z",
+ "sha256": "a605cd2e7ac8ef4304b4ae9c2733124391ad4d03b53194ab7cd2d7ad673b3dc9",
+ "sizeBytes": 12184724,
+ "apkUrl": "https://github.com/AbdoAlaa2025/arabyti-releases/releases/download/v0.3.100/Arabyti-0.3.100.apk",
+ "notes": "دفتر اليوم بقى يعرض يوم السواق المقفول بأرقامه: عداد البداية والنهاية والمسار، للقراءة بس، والأزرار رمادية.\nالرئيسية بقت مرتبة: كارت العربية بالعداد، بعده الوردية، وبعدهم كل أزرار التحكم في بلوك واحد."
 }
