@@ -92,6 +92,8 @@ jobs:
           PKG: ${{ inputs.package_name }}
           ACT: ${{ inputs.launch_activity }}
           WALK: ${{ inputs.walk }}
+          WALK2: ${{ inputs.walk2 }}
+          SECOND_APK_URL: ${{ inputs.second_apk_url }}
           PREV_APK_URL: ${{ inputs.prev_apk_url }}
         with:
           api-level: ${{ inputs.api_level }}
@@ -101,21 +103,6 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
           script: bash ci/smoke.sh
-
-      - name: تثبيت الـAPK التاني فوق الأول + مشوار تاني
-        if: inputs.second_apk_url != ''
-        env:
-          SECOND_APK_URL: ${{ inputs.second_apk_url }}
-          PKG: ${{ inputs.package_name }}
-          WALK: ${{ inputs.walk2 }}
-        run: |
-          set -euo pipefail
-          adb devices
-          curl -fsSL -o second.apk "$SECOND_APK_URL"
-          sha256sum second.apk | tee second-sha.txt
-          adb install -r second.apk || { echo "::error::التثبيت فوق النسخة القديمة فشل — التحديث مش هينزل"; exit 1; }
-          echo "== التحديث اتثبت فوق القديم"
-          bash ci/smoke.sh
 
       - name: ارفع الأدلة
         if: always()
