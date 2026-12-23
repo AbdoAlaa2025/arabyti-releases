@@ -177,6 +177,10 @@ PYEOF
     # hidekb — يقفل الكيبورد من غير ما يطلع من الشاشة (ESC مش BACK)
     hidekb) adb shell input keyevent 111 < /dev/null; sleep 1 ;;
     shot:*) shot "${step#shot:}" ;;
+    # push:ملف — يرفع ملف من الريبو لجهاز المحاكي (من غير أي علامات تنصيص)
+    push:*) timeout 60 adb push "${step#push:}" /data/local/tmp/$(basename "${step#push:}") < /dev/null ;;
+    # pull:مسار — يسحب ملف من المحاكي للـartifact
+    pull:*) timeout 60 adb pull "${step#pull:}" "$(basename "${step#pull:}")" < /dev/null ;;
     sleep*) ${step} ;;
     *) adb shell $step < /dev/null ;;
   esac
