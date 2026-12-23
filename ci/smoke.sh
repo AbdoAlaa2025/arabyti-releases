@@ -24,10 +24,20 @@ try:
     s = io.open('/tmp/ui.xml', encoding='utf-8', errors='ignore').read()
 except Exception:
     sys.exit(0)
-for m in re.finditer(r'text="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', s):
-    if want and want in m.group(1):
-        print((int(m.group(2)) + int(m.group(4))) // 2, (int(m.group(3)) + int(m.group(5))) // 2)
-        break
+# حدود الشاشة من نود الجذر عشان نتجاهل أي عنصر بره الكادر
+root = re.search(r'bounds="\[0,0\]\[(\d+),(\d+)\]"', s)
+SW, SH = (int(root.group(1)), int(root.group(2))) if root else (1080, 2400)
+def pick(mode):
+    for m in re.finditer(r'text="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', s):
+        if not want or want not in m.group(1):
+            continue
+        l, t, r, b = (int(m.group(i)) for i in (2, 3, 4, 5))
+        if l < 0 or t < 0 or r > SW or b > SH:   # بره الكادر — مش هنضرب عليه
+            continue
+        cx = (l + r) // 2
+        print(cx, (t + b) // 2 if mode == 'center' else b + 90)
+        return
+pick(sys.argv[2] if len(sys.argv) > 2 else 'center')
 PY
 
 # يستنى العنصر يظهر في شجرة الواجهة (بدل sleep أعمى) — المحاكي البطيء بيخلي التوقيت مش مضمون.
@@ -121,6 +131,13 @@ echo "${1:-}" | tr ';' '\n' | while read -r step; do
   [ -z "$step" ] && continue
   case "$step" in
     tap:*) tap_text "${step#tap:}" ;;
+    # field:اللافتة — تدوس الخانة اللي تحت اللافتة (اللافتة نفسها مش حقل)
+    field:*)
+      wait_text "${step#field:}" || true
+      dump_ui
+      coords=$(python3 /tmp/find_text.py "${step#field:}" below 2>/dev/null)
+      if [ -n "$coords" ]; then adb shell input tap $coords < /dev/null; echo "field '${step#field:}' at $coords"; else echo "FIELD NOT FOUND: ${step#field:}"; fi
+      ;;
     form:*)
       spec="${step#form:}"
       IFS='|' read -ra pairs <<< "$spec"
