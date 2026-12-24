@@ -15,7 +15,12 @@ foreground() { adb shell dumpsys window 2>/dev/null | grep -E 'mCurrentFocus|mFo
 # «الرن نجح» ≠ «إحنا شوفنا حاجة»: أي لقطة والتطبيق مش في المقدمة = فشل الرن.
 shot() {
   local focus
-  focus=$(foreground)
+  # التطبيق ممكن ياخد ثواني بعد am start على محاكي بطيء — بنستناه فترة محدودة، وبعدها نفشل.
+  for _ in $(seq 1 10); do
+    focus=$(foreground)
+    printf '%s' "$focus" | grep -q "${PKG:-com.fleetcontrol.ai}" && break
+    sleep 2
+  done
   if ! printf '%s' "$focus" | grep -q "${PKG:-com.fleetcontrol.ai}"; then
     echo "FOREGROUND LOST: $(printf '%s' "$focus" | head -1)"
     echo "FOREGROUND LOST before shot $1" >> /tmp/shots_bad
