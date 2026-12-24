@@ -1,9 +1,9 @@
 {
-  "versionCode": 115,
-  "versionName": "0.3.107",
-  "publishedAt": "2026-12-24T10:24:59Z",
-  "sha256": "bcb3cf9e4c92f357ef52adaea68d832b6b23aea6b6fd8425f48f303bbb8de53e",
-  "sizeBytes": 12201108,
-  "apkUrl": "https://github.com/AbdoAlaa2025/arabyti-releases/releases/download/v0.3.107/Arabyti-0.3.107.apk",
-  "notes": "الإصدار 0.3.107: زرار الحفظ في «إضافة سواق» و«إنشاء شركة» و«إضافة عضو» بقى ثابت فوق الكيبورد.\nو«اقفل يوم السواق» بقى يقفل اليوم فعلًا، والسواق اللي بتضيفه في الدفتر بيتختار لوحده."
+  "versionCode": 116,
+  "versionName": "0.3.108",
+  "publishedAt": "2026-12-24T12:57:46Z",
+  "sha256": "f28326bb0851e5cb90f24ac39303f8a3294cbd2948d52da17079e3f21ddc5e3c",
+  "sizeBytes": 12217492,
+  "apkUrl": "https://github.com/AbdoAlaa2025/arabyti-releases/releases/download/v0.3.108/Arabyti-0.3.108.apk",
+  "notes": "الإصدار 0.3.108: قسم «الرحلات» جديد — ابدأ رحلة على عربية واقفلها بعدّاد النهاية والمسافة تتحسب لوحدها.\nوالعربية اللي في رحلة مفتوحة مش بتظهر لرحلة جديدة، ودفتر اليوم بقى ما يعرضش كلام النظام كمسار."
 }
