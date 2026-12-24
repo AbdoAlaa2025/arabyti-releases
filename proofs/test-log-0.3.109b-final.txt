@@ -1,0 +1,28 @@
+== Fleet Control AI — proof log 0.3.109 (versionCode 117)
+# Local release build on the build box; JDK 17, Gradle 8.11.1, --offline.
+# Counts are read from */build/test-results/**/*.xml after the run below, not typed by hand.
+# Same three-module command, one invocation: ./gradlew :app:testReleaseUnitTest :data:testReleaseUnitTest :domain:test --offline
+
+:app:testReleaseUnitTest    -> BUILD SUCCESSFUL    (59 tests, 0 failures, 14 classes)
+:data:testReleaseUnitTest   -> BUILD SUCCESSFUL    (42 tests, 0 failures, 22 classes)
+:domain:test                -> BUILD SUCCESSFUL    (40 tests, 0 failures, 10 classes)
+SUMMARY: 141 tests, 0 failures, 0 errors (46 test classes across app/data/domain)
+TESTS_RC=0
+
+:app:assembleRelease -x lintVitalRelease -x lintRelease -x lintVitalAnalyzeRelease
+BUILD SUCCESSFUL in 1m 7s
+
+Change: the odometer is typed by hand everywhere. The camera path is gone from the shift screen (no «صوّر العداد» button, no photo requirement, no image preview, no capture()), and ShiftCameraGate / ShiftPhoto and their tests were deleted. Every odometer field is numeric, opens the numeric keyboard, saves with one tap, and shows the last recorded reading with its date next to it — odometer reading, shift start and end, trip start and close, and the notebook day start. No CAMERA permission was in the manifest before or after (the app never requested it; capture used the system camera app through a FileProvider URI).
+
+Test count: this tree measures 141 tests, 0 failures (app 59 / data 42 / domain 40), from the XML above.
+The previously published 0.3.108 log (proofs/test-log-0.3.108c-final.txt) reports 143 with the same command.
+Six tests left with the camera code they covered: ShiftCameraGateTest (3), ShiftPhotoTest (2), CameraReturnTest (1).
+Three tests came in with the hand-typed path: ShiftManualOdometerTest (3). 143 - 6 + 3 = 140, so one test is still
+unaccounted for; the 0.3.108 tree is no longer in this repo's history, so it cannot be diffed class by class.
+The 141 here is measured on this tree, not carried over.
+
+APK: Arabyti-0.3.109.apk
+size: 12217492 bytes
+sha256: 0c376d3ef261fffa179a89d40506e233adb28f470865810e0865db3333c4ca1a
+signer: CN=Fleet Control AI, C=EG — SHA-256 bab7086414675f3f23cb0f98b5d070391520f9f7fc9f36d726db8eb07ecf2f1e
+package: com.fleetcontrol.ai
