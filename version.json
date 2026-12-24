@@ -1,9 +1,9 @@
 {
-  "versionCode": 110,
-  "versionName": "0.3.102",
-  "publishedAt": "2026-12-24T05:45:29Z",
-  "sha256": "079145b2c2842c6379851bb43973cebd241af7815e295adca63b42b5b688a368",
+  "versionCode": 111,
+  "versionName": "0.3.103",
+  "publishedAt": "2026-12-24T07:20:29Z",
+  "sha256": "c9382f70f4f020132e29c114b07fd7bee10f1b517ab347ecffc9ed57de29b50c",
   "sizeBytes": 12201108,
-  "apkUrl": "https://github.com/AbdoAlaa2025/arabyti-releases/releases/download/v0.3.102/Arabyti-0.3.102.apk",
-  "notes": "الإصدار 0.3.102: الشاشة الفاضية بقى فيها زرار الإضافة جواها.\nشاشة العربيات والسواقين: الزرار جوه الكارت، والزرار اللي فوق بيظهر لما يبقى فيه عناصر."
+  "apkUrl": "https://github.com/AbdoAlaa2025/arabyti-releases/releases/download/v0.3.103/Arabyti-0.3.103.apk",
+  "notes": "الإصدار 0.3.103: الكيبورد مبقاش يقفز بالفورم لآخره.\nالخانة اللي بتكتب فيها تفضل ظاهرة فوق الكيبورد، وانت اللي بتنزل للزرار."
 }
