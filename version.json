@@ -1,9 +1,9 @@
 {
-  "versionCode": 110,
-  "versionName": "0.3.102",
-  "publishedAt": "2026-12-24T05:45:29Z",
-  "sha256": "079145b2c2842c6379851bb43973cebd241af7815e295adca63b42b5b688a368",
+  "versionCode": 114,
+  "versionName": "0.3.106",
+  "publishedAt": "2026-12-24T08:37:09Z",
+  "sha256": "84ca50ba275487c733f74848085534e806e7649fe33c6cf40ba6a56bb5d9e67e",
   "sizeBytes": 12201108,
-  "apkUrl": "https://github.com/AbdoAlaa2025/arabyti-releases/releases/download/v0.3.102/Arabyti-0.3.102.apk",
-  "notes": "الإصدار 0.3.102: الشاشة الفاضية بقى فيها زرار الإضافة جواها.\nشاشة العربيات والسواقين: الزرار جوه الكارت، والزرار اللي فوق بيظهر لما يبقى فيه عناصر."
+  "apkUrl": "https://github.com/AbdoAlaa2025/arabyti-releases/releases/download/v0.3.106/Arabyti-0.3.106.apk",
+  "notes": "الإصدار 0.3.106: زرار إنشاء الحساب والدخول بقى ثابت فوق الكيبورد.\nالخانات بتتزحلق تحته، فالزرار مايختفيش ورا الكيبورد."
 }
