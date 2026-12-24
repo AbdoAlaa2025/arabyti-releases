@@ -9,10 +9,22 @@
 #   sleep N / أي أمر adb خام
 set -u
 
+# التطبيق في المقدمة؟ اللقطة من غير ده مش دليل — ممكن تكون صورة اللانشر.
+foreground() { adb shell dumpsys window 2>/dev/null | grep -E 'mCurrentFocus|mFocusedApp' | head -2; }
+
+# «الرن نجح» ≠ «إحنا شوفنا حاجة»: أي لقطة والتطبيق مش في المقدمة = فشل الرن.
 shot() {
+  local focus
+  focus=$(foreground)
+  if ! printf '%s' "$focus" | grep -q "${PKG:-com.fleetcontrol.ai}"; then
+    echo "FOREGROUND LOST: $(printf '%s' "$focus" | head -1)"
+    echo "FOREGROUND LOST before shot $1" >> /tmp/shots_bad
+    exit 1
+  fi
   timeout 20 adb shell screencap -p "/sdcard/$1.png" < /dev/null >/dev/null 2>&1
   timeout 20 adb pull "/sdcard/$1.png" "$1.png" < /dev/null >/dev/null 2>&1
   echo "shot $1"
+  echo x >> /tmp/shots_valid
 }
 
 dump_ui() { timeout 25 adb shell uiautomator dump /sdcard/ui.xml < /dev/null >/dev/null 2>&1; timeout 15 adb pull /sdcard/ui.xml /tmp/ui.xml >/dev/null 2>&1; }
@@ -113,6 +125,13 @@ if [ -n "${PREV_APK_URL:-}" ]; then
   adb shell dumpsys package "$PKG" | grep -E "versionCode|versionName" | head -3
   echo "== upgrade proof done"
 fi
+SH_HEIGHT=$(adb shell wm size 2>/dev/null | sed -n 's/.*x\([0-9]\+\)$/\1/p' | head -1)
+case "$SH_HEIGHT" in ''|*[!0-9]*) SH_HEIGHT=2400 ;; esac
+echo "screen height: $SH_HEIGHT"
+: > /tmp/shots_valid; : > /tmp/shots_bad
+EXPECTED_SHOTS=$(printf '%s\n' "${WALK:-}" | tr ';' '\n' | grep -c '^ *shot:' || true)
+echo "requested shots: $EXPECTED_SHOTS"
+
 timeout 240 adb install -r app.apk || { echo "INSTALL FAILED"; exit 1; }
 
 A="${ACT:-}"
@@ -122,11 +141,13 @@ fi
 echo "activity: $A"
 timeout 90 adb shell am start -W -n "$A" || true
 sleep 10
+# اللانشر ممكن يفضل في المقدمة لحظة بعد am start — بنستنى التطبيق نفسه.
+for _ in $(seq 1 15); do foreground | grep -q "$PKG" && break; sleep 2; done
 shot 00-launch
 
 run_walk() {
 i=1
-echo "${1:-}" | tr ';' '\n' | while read -r step; do
+while IFS= read -r step; do
   step=$(echo "$step" | sed 's/^ *//; s/ *$//')
   [ -z "$step" ] && continue
   case "$step" in
@@ -199,14 +220,30 @@ PYEOF
     # pull:مسار — يسحب ملف من المحاكي للـartifact
     pull:*) timeout 60 adb pull "${step#pull:}" "$(basename "${step#pull:}")" < /dev/null ;;
     sleep*) ${step} ;;
+    # أي سحب من آخر ١٠٪ من تحت = إيماءة «ارجع للرئيسية» — مرفوض ومش بنعديه
+    input\ swipe*)
+      read -r _sx sy _rest <<< "${step#input swipe }"
+      if [ -n "${sy:-}" ] && [ "$sy" -ge "$((SH_HEIGHT * 9 / 10))" ] 2>/dev/null; then
+        echo "SWIPE REJECTED: y=$sy (bottom 10% of $SH_HEIGHT is the home gesture)"
+        exit 1
+      fi
+      adb shell $step < /dev/null
+      ;;
     *) adb shell $step < /dev/null ;;
   esac
   sleep 3
   shot "$(printf '%02d' "$i")-step"
   i=$((i + 1))
-done
+done < <(printf '%s\n' "${1:-}" | tr ';' '\n')
 }
 run_walk "${WALK:-}"
+
+VALID_SHOTS=$(wc -l < /tmp/shots_valid 2>/dev/null || echo 0)
+echo "shots: $VALID_SHOTS valid of $EXPECTED_SHOTS requested"
+if [ "$VALID_SHOTS" -lt "$EXPECTED_SHOTS" ]; then
+  echo "SHOTS MISSING: $VALID_SHOTS of $EXPECTED_SHOTS"
+  exit 1
+fi
 
 # تثبيت نسخة تانية فوق الأولى (تجربة تحديث) والمشوار التاني — جوه نفس خطوة المحاكي،
 # لأن المحاكي بيتقفل بعد ما الخطوة تخلص.
