@@ -17,13 +17,18 @@ foreground() { adb shell dumpsys window < /dev/null 2>/dev/null | grep -E 'mCurr
 shot() {
   local focus
   # التطبيق ممكن ياخد ثواني بعد am start على محاكي بطيء — بنستناه فترة محدودة، وبعدها نفشل.
-  for _ in $(seq 1 10); do
+  # سطر فاضي = adb لسه مش بيرد، مش دليل إن التطبيق خرج — بنستنى بدل ما نفشل فورًا.
+  for _ in $(seq 1 15); do
     focus=$(foreground)
     printf '%s' "$focus" | grep -q "${PKG:-com.fleetcontrol.ai}" && break
     sleep 2
   done
   if ! printf '%s' "$focus" | grep -q "${PKG:-com.fleetcontrol.ai}"; then
-    echo "FOREGROUND LOST: $(printf '%s' "$focus" | head -1)"
+    if [ -z "$(printf '%s' "$focus" | tr -d '[:space:]')" ]; then
+      echo "FOREGROUND UNKNOWN: adb did not report any focused window"
+    else
+      echo "FOREGROUND LOST: $(printf '%s' "$focus" | head -1)"
+    fi
     echo "FOREGROUND LOST before shot $1" >> /tmp/shots_bad
     # أدلة الفشل: اللوج والـcrash — من غيرهم «فشل» مش بيقول حاجة
     timeout 40 adb logcat -d > logcat.txt 2>/dev/null || true
