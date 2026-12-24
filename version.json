@@ -1,9 +1,9 @@
 {
- "versionCode": 109,
- "versionName": "0.3.101",
- "publishedAt": "2026-12-23T17:54:00Z",
- "sha256": "28248343dc9def15fbab172b6c4dab0e97057cff0b7e81ff64c33712372b8af2",
- "sizeBytes": 12201108,
- "apkUrl": "https://github.com/AbdoAlaa2025/arabyti-releases/releases/download/v0.3.101/Arabyti-0.3.101.apk",
- "notes": "لما الكيبورد يفتح في أي فورم، الشاشة بتتزحلق لوحدها لآخر الفورم عشان زرار الحفظ أو إنشاء الحساب يبقى ظاهر.\nالنسخة الجديدة بقت سطر هادي فوق الرئيسية وزر «حدّث» — التطبيق بيفضل شغال عادي بدل ما يقفل على المستخدم."
+  "versionCode": 110,
+  "versionName": "0.3.102",
+  "publishedAt": "2026-12-23T17:54:00Z",
+  "sha256": "079145b2c2842c6379851bb43973cebd241af7815e295adca63b42b5b688a368",
+  "sizeBytes": 12201108,
+  "apkUrl": "https://github.com/AbdoAlaa2025/arabyti-releases/releases/download/v0.3.102/Arabyti-0.3.102.apk",
+  "notes": "الإصدار 0.3.102: الشاشة الفاضية بقى فيها زرار الإضافة جواها.\nشاشة العربيات والسواقين: الزرار جوه الكارت، والزرار اللي فوق بيظهر لما يبقى فيه عناصر."
 }
