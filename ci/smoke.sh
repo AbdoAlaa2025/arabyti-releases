@@ -19,6 +19,11 @@ shot() {
   if ! printf '%s' "$focus" | grep -q "${PKG:-com.fleetcontrol.ai}"; then
     echo "FOREGROUND LOST: $(printf '%s' "$focus" | head -1)"
     echo "FOREGROUND LOST before shot $1" >> /tmp/shots_bad
+    # أدلة الفشل: اللوج والـcrash — من غيرهم «فشل» مش بيقول حاجة
+    timeout 40 adb logcat -d > logcat.txt 2>/dev/null || true
+    timeout 20 adb shell dumpsys activity top > activity-top.txt 2>/dev/null || true
+    timeout 20 adb logcat -d -b crash > crash.txt 2>/dev/null || true
+    grep -E "FATAL|AndroidRuntime|$PKG" logcat.txt 2>/dev/null | tail -40 || true
     exit 1
   fi
   timeout 20 adb shell screencap -p "/sdcard/$1.png" < /dev/null >/dev/null 2>&1
