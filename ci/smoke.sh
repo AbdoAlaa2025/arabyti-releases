@@ -10,7 +10,8 @@
 set -u
 
 # التطبيق في المقدمة؟ اللقطة من غير ده مش دليل — ممكن تكون صورة اللانشر.
-foreground() { adb shell dumpsys window 2>/dev/null | grep -E 'mCurrentFocus|mFocusedApp' | head -2; }
+# < /dev/null مهم: من غيره adb بياكل باقي خطوات المشوار من الـstdin بتاع الحلقة.
+foreground() { adb shell dumpsys window < /dev/null 2>/dev/null | grep -E 'mCurrentFocus|mFocusedApp' | head -2; }
 
 # «الرن نجح» ≠ «إحنا شوفنا حاجة»: أي لقطة والتطبيق مش في المقدمة = فشل الرن.
 shot() {
