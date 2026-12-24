@@ -1,0 +1,20 @@
+== Fleet Control AI — proof log 0.3.106 (versionCode 114)
+# Local release build on the build box; JDK 17, Gradle 8.11.1, --offline, --no-daemon.
+# Test counts come from build/test-results/**/*.xml, not from this text.
+
+:app:testReleaseUnitTest    -> BUILD SUCCESSFUL in 1m 2s  (61 tests, 0 failures)
+:data:testReleaseUnitTest   -> BUILD SUCCESSFUL in 1m 10s (40 tests, 0 failures)
+:domain:test                -> BUILD SUCCESSFUL in 11s   (40 tests, 0 failures)
+SUMMARY: 141 tests, 0 failures, 0 errors (XML test-results across app/data/domain)
+TESTS_RC=0
+
+:app:assembleRelease -PnoMinify -x lintVitalRelease -x lintVitalAnalyzeRelease -x lintRelease
+BUILD SUCCESSFUL in 1m 42s
+
+Change: the login/signup screen keeps its submit button in a pinned footer above the keyboard (same FormWithFooter the vehicle form uses); the app shell takes one safeDrawing inset only.
+
+APK: Arabyti-0.3.106.apk
+size: 12201108 bytes
+sha256: 84ca50ba275487c733f74848085534e806e7649fe33c6cf40ba6a56bb5d9e67e
+signer cert SHA-256: bab7086414675f3f23cb0f98b5d070391520f9f7fc9f36d726db8eb07ecf2f1e
+package: com.fleetcontrol.ai
