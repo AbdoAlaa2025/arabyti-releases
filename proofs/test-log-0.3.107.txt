@@ -1,0 +1,12 @@
+proof: عربيتي 0.3.107 (vc115) — release unit tests
+date: 2026-12-24T10:11:42Z
+
+== :app:testReleaseUnitTest ==
+BUILD SUCCESSFUL in 1m 9s
+== :data:testReleaseUnitTest ==
+BUILD SUCCESSFUL in 37s
+== :domain:test ==
+BUILD SUCCESSFUL in 12s
+
+tests: app=61 data=40 domain=40 total=141 — zero failures
+TESTS_RC=0
