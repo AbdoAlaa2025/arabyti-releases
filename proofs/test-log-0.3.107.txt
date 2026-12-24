@@ -1,12 +1,22 @@
-proof: عربيتي 0.3.107 (vc115) — release unit tests
-date: 2026-12-24T10:11:42Z
+== Fleet Control AI — proof log 0.3.107 (versionCode 115)
+# Local release build on the build box; JDK 17, Gradle 8.11.1, --offline, --no-daemon.
+# Test counts come from build/test-results/**/*.xml, not from this text.
 
-== :app:testReleaseUnitTest ==
-BUILD SUCCESSFUL in 1m 9s
-== :data:testReleaseUnitTest ==
-BUILD SUCCESSFUL in 37s
-== :domain:test ==
-BUILD SUCCESSFUL in 12s
-
-tests: app=61 data=40 domain=40 total=141 — zero failures
+:app:testReleaseUnitTest    -> BUILD SUCCESSFUL in 1m 9s  (61 tests, 0 failures)
+:data:testReleaseUnitTest   -> BUILD SUCCESSFUL in 37s    (40 tests, 0 failures)
+:domain:test                -> BUILD SUCCESSFUL in 12s    (40 tests, 0 failures)
+SUMMARY: 141 tests, 0 failures, 0 errors (XML test-results across app/data/domain)
 TESTS_RC=0
+
+:app:assembleRelease -PnoMinify -x lintVitalRelease -x lintVitalAnalyzeRelease -x lintRelease
+BUILD SUCCESSFUL in 45s
+
+Change: the driver, company and member forms keep their save button in a pinned footer above the keyboard (same FormWithFooter the vehicle form uses); a driver added inside «دفتر اليوم» is selected for that day automatically; closing the notebook day now records the end reading and locks the day in one action.
+
+Verified on the preview APK (emulator walks): driver form saved with the keyboard open (run 51558042059), notebook day with auto-selected driver and the day locked showing 70 km (run 51562167540).
+
+APK: Arabyti-0.3.107.apk
+size: 12201108 bytes
+sha256: bcb3cf9e4c92f357ef52adaea68d832b6b23aea6b6fd8425f48f303bbb8de53e
+signer cert SHA-256: bab7086414675f3f23cb0f98b5d070391520f9f7fc9f36d726db8eb07ecf2f1e
+package: com.fleetcontrol.ai
