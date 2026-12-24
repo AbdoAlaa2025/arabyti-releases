@@ -1,0 +1,22 @@
+== Fleet Control AI — proof log 0.3.108 (versionCode 116)
+# Local release build on the build box; JDK 17, Gradle 8.11.1, --offline.
+# Test counts come from build/test-results/**/*.xml, not from this text.
+
+:app:testReleaseUnitTest    -> BUILD SUCCESSFUL in 41s   (61 tests, 0 failures)
+:data:testReleaseUnitTest   -> BUILD SUCCESSFUL in 1m 22s (42 tests, 0 failures)
+:domain:test                -> BUILD SUCCESSFUL in 14s   (40 tests, 0 failures)
+SUMMARY: 143 tests, 0 failures, 0 errors (XML test-results across app/data/domain)
+TESTS_RC=0
+
+:app:assembleRelease -PnoMinify -x lintVitalRelease -x lintVitalAnalyzeRelease -x lintRelease
+BUILD SUCCESSFUL in 1m 51s
+
+Change: new «الرحلات» section — start a trip on a vehicle and close it with the end odometer, so the distance comes from the vehicle odometer snapshot taken when the trip started (new column startOdometerMeters, additive auto-migration 9 -> 10; the migration chain test still opens a version-2 database on the newest schema with its data intact). The notebook route field no longer shows the system notes «قراءة البداية» / «نهاية يوم السواق».
+
+Tests added: TripLifecycleTest (open -> one open trip per vehicle -> close 70 km -> double close rejected -> backwards odometer rejected; and the critical case: a reading recorded yesterday is the trip start even when a reading is recorded later the same day).
+
+APK: Arabyti-0.3.108.apk
+size: 12217492 bytes
+sha256: 6acccbe7d32aeaf6136d7725d3ed38c4a46548c465cf8d30854619f6deb27646
+signer cert SHA-256: bab7086414675f3f23cb0f98b5d070391520f9f7fc9f36d726db8eb07ecf2f1e
+package: com.fleetcontrol.ai
