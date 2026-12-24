@@ -1,0 +1,22 @@
+== Fleet Control AI — proof log 0.3.108 (versionCode 116)
+# Local release build on the build box; JDK 17, Gradle 8.11.1, --offline.
+# Test counts come from build/test-results/**/*.xml, not from this text.
+
+:app:testReleaseUnitTest    -> BUILD SUCCESSFUL in 1m 28s (61 tests, 0 failures)
+:data:testReleaseUnitTest   -> BUILD SUCCESSFUL in 33s    (42 tests, 0 failures)
+:domain:test                -> BUILD SUCCESSFUL in 12s    (40 tests, 0 failures)
+SUMMARY: 143 tests, 0 failures, 0 errors (XML test-results across app/data/domain)
+TESTS_RC=0
+
+:app:assembleRelease -PnoMinify -x lintVitalRelease -x lintVitalAnalyzeRelease -x lintRelease
+BUILD SUCCESSFUL in 1m 42s
+
+Change: new «الرحلات» section. A trip is opened on a vehicle and closed with the end odometer; the distance comes from the odometer snapshot taken when the trip started (new column startOdometerMeters, additive auto-migration 9 -> 10; the migration chain test still opens a version-2 database on the newest schema with its data intact). A vehicle that already has an open trip is not offered in the start-trip form, and when every vehicle is busy the form is replaced by «كل العربيات في رحلات مفتوحة» with the start button disabled — the repository already rejected a second open trip, but the form used to let the user try and take a refusal. The open trip card says «مفيش قراءة عدّاد — سجّلها عشان المسافة تتحسب» when there is no starting reading. The notebook route field no longer shows the system notes «قراءة البداية» / «نهاية يوم السواق». The home note under the tiles now says «لسه محتاج عربية» instead of claiming the sections appear later.
+
+Tests added: TripLifecycleTest — one open trip per vehicle, close computes 70 km, double close rejected, backwards odometer rejected, and the case where the trip start is yesterday's reading even though another reading was recorded later the same day.
+
+APK: Arabyti-0.3.108.apk
+size: 12217492 bytes
+sha256: f28326bb0851e5cb90f24ac39303f8a3294cbd2948d52da17079e3f21ddc5e3c
+signer cert SHA-256: bab7086414675f3f23cb0f98b5d070391520f9f7fc9f36d726db8eb07ecf2f1e
+package: com.fleetcontrol.ai
