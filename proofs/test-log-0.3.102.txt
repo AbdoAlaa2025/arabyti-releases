@@ -1,0 +1,18 @@
+== Fleet Control AI — proof log 0.3.102 (versionCode 110)
+# Local release build on the build box; JDK 17, Gradle 8.11.1, --offline, --no-daemon.
+# Test counts come from build/test-results/**/*.xml, not from this text.
+
+:app:testReleaseUnitTest    -> BUILD SUCCESSFUL in 38s   (61 tests, 0 failures)
+:data:testReleaseUnitTest   -> BUILD SUCCESSFUL in 18s   (40 tests, 0 failures)
+:domain:test                -> BUILD SUCCESSFUL in 11s   (40 tests, 0 failures)
+SUMMARY: 141 tests, 0 failures, 0 errors (XML test-results across app/data/domain)
+TESTS_RC=0
+
+:app:assembleRelease -PnoMinify -x lintVitalRelease -x lintVitalAnalyzeRelease -x lintRelease
+BUILD SUCCESSFUL in 1m 9s
+
+APK: Arabyti-0.3.102.apk
+size: 12201108 bytes
+sha256: 079145b2c2842c6379851bb43973cebd241af7815e295adca63b42b5b688a368
+signer cert SHA-256: bab7086414675f3f23cb0f98b5d070391520f9f7fc9f36d726db8eb07ecf2f1e
+package: com.fleetcontrol.ai
