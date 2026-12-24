@@ -1,9 +1,9 @@
 {
-  "versionCode": 116,
-  "versionName": "0.3.108",
-  "publishedAt": "2026-12-24T12:57:46Z",
-  "sha256": "f28326bb0851e5cb90f24ac39303f8a3294cbd2948d52da17079e3f21ddc5e3c",
+  "versionCode": 117,
+  "versionName": "0.3.109",
+  "publishedAt": "2026-12-24T21:21:41Z",
+  "sha256": "0c376d3ef261fffa179a89d40506e233adb28f470865810e0865db3333c4ca1a",
   "sizeBytes": 12217492,
-  "apkUrl": "https://github.com/AbdoAlaa2025/arabyti-releases/releases/download/v0.3.108/Arabyti-0.3.108.apk",
-  "notes": "الإصدار 0.3.108: قسم «الرحلات» جديد — ابدأ رحلة على عربية واقفلها بعدّاد النهاية والمسافة تتحسب لوحدها.\nوالعربية اللي في رحلة مفتوحة مش بتظهر لرحلة جديدة، ودفتر اليوم بقى ما يعرضش كلام النظام كمسار."
+  "apkUrl": "https://github.com/AbdoAlaa2025/arabyti-releases/releases/download/v0.3.109/Arabyti-0.3.109.apk",
+  "notes": "الإصدار 0.3.109: قراءة العداد بقت تتكتب بالإيد على الكيبورد الرقمي في الوردية والرحلات ودفتر اليوم، وبتحفظ بضغطة واحدة.\nوجانب كل خانة آخر قراءة مسجّلة بتاريخها، وزرار تصوير العداد اتشال خلاص."
 }
