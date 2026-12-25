@@ -1,0 +1,18 @@
+Arabyti 0.3.114 (versionCode 122) — release unit test proof
+package: com.fleetcontrol.ai
+signing cert SHA-256: bab7086414675f3f23cb0f98b5d070391520f9f7fc9f36d726db8eb07ecf2f1e
+apk sha256: c2d4d4fb480f5f51c3ffc59d317a6821bddfe2cdb3ec52b1b5a08d80b99cb8d2
+apk size: 12266644 bytes
+command: ./gradlew :app:testReleaseUnitTest :data:testReleaseUnitTest :domain:test --offline
+result: BUILD SUCCESSFUL in 58s (rc=0)
+modules: app 71, data 42, domain 40 (47 test classes)
+
+SUMMARY: 153 tests, 0 failures
+
+What is new in 0.3.114 (approved items 4, 9, 12 and the two approved screens 1 and 2):
+- fleet search: plate, make, model, VIN, driver name or phone; a hit opens its own screen
+- shift history: filter by driver and by "this month", plus a line naming drivers with no shift today
+- maintenance log screen: kind, date, odometer, workshop, cost, notes; each entry writes an audit event
+- violations screen: vehicle, driver, kind, amount, date, place; monthly total; mark as paid
+New tests: FleetSearchTest (6) and 6 more in ShiftHistoryTest — 141 -> 153, none removed.
+Data is untouched: the two tables already existed at schema version 10, no migration and no deletion.
