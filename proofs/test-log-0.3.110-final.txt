@@ -16,7 +16,7 @@ Change: only the home screen (design 1, approved by the user). Header is one lin
 
 APK: Arabyti-0.3.110.apk
 size: 12217492 bytes
-sha256: 6407733672ca9a20e8ad6c1d2dc14013404c1dcd162ba562961a1e3c53a692a1
+sha256: 9e6158e48f4fb8f489d221da5c0ed59dbf37b9d15a0884f917e9350575ffa919
 signer: CN=Fleet Control AI, C=EG — SHA-256 bab7086414675f3f23cb0f98b5d070391520f9f7fc9f36d726db8eb07ecf2f1e
 package: com.fleetcontrol.ai
 upgrade: versionCode 118 > 117, same package, same signing certificate — installs over 0.3.109 without uninstall.
