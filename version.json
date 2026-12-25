@@ -1,9 +1,9 @@
 {
-  "versionCode": 117,
-  "versionName": "0.3.109",
-  "publishedAt": "2026-12-24T21:21:41Z",
-  "sha256": "0c376d3ef261fffa179a89d40506e233adb28f470865810e0865db3333c4ca1a",
+  "versionCode": 118,
+  "versionName": "0.3.110",
+  "publishedAt": "2026-12-25T10:54:37Z",
+  "sha256": "9e6158e48f4fb8f489d221da5c0ed59dbf37b9d15a0884f917e9350575ffa919",
   "sizeBytes": 12217492,
-  "apkUrl": "https://github.com/AbdoAlaa2025/arabyti-releases/releases/download/v0.3.109/Arabyti-0.3.109.apk",
-  "notes": "الإصدار 0.3.109: قراءة العداد بقت تتكتب بالإيد على الكيبورد الرقمي في الوردية والرحلات ودفتر اليوم، وبتحفظ بضغطة واحدة.\nوجانب كل خانة آخر قراءة مسجّلة بتاريخها، وزرار تصوير العداد اتشال خلاص."
+  "apkUrl": "https://github.com/AbdoAlaa2025/arabyti-releases/releases/download/v0.3.110/Arabyti-0.3.110.apk",
+  "notes": "الإصدار 0.3.110: الشاشة الرئيسية اترتبت من جديد — ملخص صغير فوق، وأيقونات أصغر ٤ في الصف، والعدادات بقت سطر لكل عربية.\nوزرار إعدادات واحد فوق بيجمع كل الضبط، وزرار «افتح وردية» ثابت تحت فوق شريط التنقل."
 }
