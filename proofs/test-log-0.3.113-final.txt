@@ -1,0 +1,19 @@
+Arabyti 0.3.113 (versionCode 121) — release unit test proof
+package: com.fleetcontrol.ai
+signing cert SHA-256: bab7086414675f3f23cb0f98b5d070391520f9f7fc9f36d726db8eb07ecf2f1e
+apk sha256: 9eef091f8665aa53562101ffe6741934d15400fae9bde7f0b53256a0a180a08a
+apk size: 12217492 bytes
+command: ./gradlew :app:testReleaseUnitTest :data:testReleaseUnitTest :domain:test --offline
+modules: app 59, data 42, domain 40 (46 test classes)
+
+SUMMARY: 141 tests, 0 failures
+
+What changed since 0.3.110 (home screen and the settings panel only):
+- attention lines render as one card with 2dp between rows, each row still tappable
+- home list bottom padding clears the fixed shift bar
+- no-driver alert reads "عربية من غير سائق: 1"
+- home ends at "آخر حركة" plus a small caption; the account links (المظهر، تسجيل الخروج،
+  حول التطبيق والملكية الفكرية، تغيير رقم دخول المالك) moved into the settings panel
+- the settings button carries an accessibility description
+- the settings header shows the role name in Arabic (مالك الحساب) instead of the enum name
+Test count is unchanged from 0.3.110: layout and text only, no test added or removed.
