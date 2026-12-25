@@ -1,9 +1,9 @@
 {
-  "versionCode": 118,
-  "versionName": "0.3.110",
-  "publishedAt": "2026-12-25T10:54:37Z",
-  "sha256": "9e6158e48f4fb8f489d221da5c0ed59dbf37b9d15a0884f917e9350575ffa919",
+  "versionCode": 121,
+  "versionName": "0.3.113",
+  "publishedAt": "2026-12-25T13:17:00Z",
+  "sha256": "9eef091f8665aa53562101ffe6741934d15400fae9bde7f0b53256a0a180a08a",
   "sizeBytes": 12217492,
-  "apkUrl": "https://github.com/AbdoAlaa2025/arabyti-releases/releases/download/v0.3.110/Arabyti-0.3.110.apk",
-  "notes": "الإصدار 0.3.110: الشاشة الرئيسية اترتبت من جديد — ملخص صغير فوق، وأيقونات أصغر ٤ في الصف، والعدادات بقت سطر لكل عربية.\nوزرار إعدادات واحد فوق بيجمع كل الضبط، وزرار «افتح وردية» ثابت تحت فوق شريط التنقل."
+  "apkUrl": "https://github.com/AbdoAlaa2025/arabyti-releases/releases/download/v0.3.113/Arabyti-0.3.113.apk",
+  "notes": "الإصدار 0.3.113: الرئيسية بتخلص عند «آخر حركة» وسطر صغير تحتها، وكل لينكات الحساب دخلت جوه شاشة الضبط.\nسطور «محتاج انتباه» بقت في كارت واحد لازق في بعض، والزرار الثابت تحت بقى له مساحة لوحده."
 }
