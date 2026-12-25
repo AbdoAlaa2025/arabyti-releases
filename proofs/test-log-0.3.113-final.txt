@@ -4,6 +4,7 @@ signing cert SHA-256: bab7086414675f3f23cb0f98b5d070391520f9f7fc9f36d726db8eb07e
 apk sha256: 9eef091f8665aa53562101ffe6741934d15400fae9bde7f0b53256a0a180a08a
 apk size: 12217492 bytes
 command: ./gradlew :app:testReleaseUnitTest :data:testReleaseUnitTest :domain:test --offline
+result: BUILD SUCCESSFUL in 1m 6s (rc=0)
 modules: app 59, data 42, domain 40 (46 test classes)
 
 SUMMARY: 141 tests, 0 failures
