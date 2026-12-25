@@ -55,8 +55,8 @@ except Exception:
 # حدود الشاشة من نود الجذر عشان نتجاهل أي عنصر بره الكادر
 root = re.search(r'bounds="\[0,0\]\[(\d+),(\d+)\]"', s)
 SW, SH = (int(root.group(1)), int(root.group(2))) if root else (1080, 2400)
-def pick(mode):
-    for m in re.finditer(r'text="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', s):
+def pick(mode, attr='text'):
+    for m in re.finditer(attr + r'="([^"]*)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', s):
         if not want or want not in m.group(1):
             continue
         l, t, r, b = (int(m.group(i)) for i in (2, 3, 4, 5))
@@ -65,7 +65,7 @@ def pick(mode):
         cx = (l + r) // 2
         print(cx, (t + b) // 2 if mode == 'center' else b + 90)
         return
-pick(sys.argv[2] if len(sys.argv) > 2 else 'center')
+pick(sys.argv[2] if len(sys.argv) > 2 else 'center') or pick(sys.argv[2] if len(sys.argv) > 2 else 'center', 'content-desc')
 PY
 
 # يستنى العنصر يظهر في شجرة الواجهة (بدل sleep أعمى) — المحاكي البطيء بيخلي التوقيت مش مضمون.
