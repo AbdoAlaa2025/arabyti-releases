@@ -1,9 +1,9 @@
 {
-  "versionCode": 121,
-  "versionName": "0.3.113",
-  "publishedAt": "2026-12-25T13:17:00Z",
-  "sha256": "9eef091f8665aa53562101ffe6741934d15400fae9bde7f0b53256a0a180a08a",
-  "sizeBytes": 12217492,
-  "apkUrl": "https://github.com/AbdoAlaa2025/arabyti-releases/releases/download/v0.3.113/Arabyti-0.3.113.apk",
-  "notes": "الإصدار 0.3.113: الرئيسية بتخلص عند «آخر حركة» وسطر صغير تحتها، وكل لينكات الحساب دخلت جوه شاشة الضبط.\nسطور «محتاج انتباه» بقت في كارت واحد لازق في بعض، والزرار الثابت تحت بقى له مساحة لوحده."
+  "versionCode": 122,
+  "versionName": "0.3.114",
+  "publishedAt": "2026-12-26T01:57:00Z",
+  "sha256": "c2d4d4fb480f5f51c3ffc59d317a6821bddfe2cdb3ec52b1b5a08d80b99cb8d2",
+  "sizeBytes": 12266644,
+  "apkUrl": "https://github.com/AbdoAlaa2025/arabyti-releases/releases/download/v0.3.114/Arabyti-0.3.114.apk",
+  "notes": "الإصدار 0.3.114: بحث واحد فوق في الرئيسية بيوصلك للعربية أو السواق على طول، وفلتر في سجل الورديات بالسواق والشهر.\nشاشتين جديدتين في الضبط: «سجل الصيانة» و«المخالفات» — بتسجّل اللي اتصرف على العربية ومخالفاتها."
 }
