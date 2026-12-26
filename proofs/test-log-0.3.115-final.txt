@@ -1,0 +1,16 @@
+Arabyti 0.3.115 (versionCode 123) — release unit test proof
+package: com.fleetcontrol.ai
+signing cert SHA-256: bab7086414675f3f23cb0f98b5d070391520f9f7fc9f36d726db8eb07ecf2f1e
+apk sha256: 0ce62ed82eee2757e433c633a50d9985260ab5d0e1ab3ebf277c42a7af04d9b4
+apk size: 12266644 bytes
+command: ./gradlew :app:testReleaseUnitTest :data:testReleaseUnitTest :domain:test --offline
+result: BUILD SUCCESSFUL in 38s (rc=0)
+modules: app 76, data 42, domain 40 (48 test classes)
+
+SUMMARY: 158 tests, 0 failures
+
+What is new in 0.3.115 (approved items 23, 10, 21):
+- a local reminder if a shift stays open (9pm local, or 8h after it started); cancelled the moment the shift closes
+- the big-expense threshold is now a setting (default 500 EGP) instead of a fixed number, and crossing it sends a notification when the expense is saved
+- the CSV export now includes drivers, shifts and trips on top of vehicles, readings, fuel and expenses
+New tests: ShiftReminderTest (3) and 2 more in CsvExportTest, whose 5 original tests are kept — 153 -> 158, none removed.
