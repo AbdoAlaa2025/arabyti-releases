@@ -61,18 +61,25 @@ jobs:
       FEED_URL: ${{ inputs.feed_url }}
       EXPECT_FEED: ${{ inputs.expect_feed }}
     steps:
-      - name: "١) بوابة الكوميت: الوركفلو من main مش من تاج قديم"
+      - name: "١) بوابة الوركفلو: الملف اللي اشتغل لازم يبقى نفس ملف main"
+        # حدث release بياخد ملف الوركفلو من كوميت التاج، مش من main.
+        # المقارنة هنا على **محتوى الملف** مش على رقم الكوميت: تاج على كوميت مختلف
+        # وملفه محدّث = سليم ومش مفروض يوقف. اللي يوقف هو محتوى مختلف (قواعد قديمة).
         run: |
           set -euo pipefail
-          WF_SHA="${{ github.workflow_sha }}"
-          MAIN_SHA="$(gh api "repos/$REPO/git/ref/heads/main" --jq .object.sha)"
-          echo "workflow_sha=$WF_SHA"
-          echo "main_sha=$MAIN_SHA"
-          if [ "$WF_SHA" != "$MAIN_SHA" ]; then
-            echo "::error::الوركفلو اتشغّل من كوميت $WF_SHA مش main ($MAIN_SHA) — يعني بقواعد قديمة. وقفت قبل أي تحقق."
+          WF_REF="${{ github.workflow_ref }}"
+          FILE="$(printf '%s' "$WF_REF" | awk -F'@' '{print $1}' | cut -d/ -f3-)"
+          RUN_SHA="${{ github.workflow_sha }}"
+          MAIN_SHA="$(gh api "repos/${{ github.repository }}/git/ref/heads/main" --jq .object.sha)"
+          echo "الملف: $FILE · كوميت التشغيل: $RUN_SHA · main: $MAIN_SHA"
+          gh api "repos/${{ github.repository }}/contents/$FILE?ref=$RUN_SHA" -H "Accept: application/vnd.github.raw" > /tmp/wf-run.yml
+          gh api "repos/${{ github.repository }}/contents/$FILE?ref=main" -H "Accept: application/vnd.github.raw" > /tmp/wf-main.yml
+          if ! cmp -s /tmp/wf-run.yml /tmp/wf-main.yml; then
+            echo "::error::محتوى الوركفلو اللي اشتغل ($RUN_SHA) مختلف عن ملف main — قواعد قديمة. وقفت قبل أي فحص."
+            diff -u /tmp/wf-main.yml /tmp/wf-run.yml | head -40 || true
             exit 1
           fi
-          echo "الوركفلو من main — تمام"
+          echo "محتوى الوركفلو مطابق لـmain — تمام"
 
       - name: "٢) الإصدار منشور مش draft + الأصل موجود"
         run: |
