@@ -1,0 +1,19 @@
+Arabyti 0.3.116 (versionCode 124) — release unit test proof
+package: com.fleetcontrol.ai
+signing cert SHA-256: bab7086414675f3f23cb0f98b5d070391520f9f7fc9f36d726db8eb07ecf2f1e
+apk sha256: 42938677f5a875919f2ce65a9880c6227364c6dec9fe4ab098b14afe91c3f929
+apk size: 12283028 bytes
+command: ./gradlew :app:testReleaseUnitTest :data:testReleaseUnitTest :domain:test --offline
+result: BUILD SUCCESSFUL in 57s (rc=0)
+modules: app 76, data 42, domain 40 (48 test classes)
+
+SUMMARY: 158 tests, 0 failures
+
+What is new in 0.3.116 (approved items 1, 2, 3, 9, 10, 16):
+- shift state is a coloured badge in the shift history instead of grey text
+- one number style (CardNumber) used by every card on the home screen
+- one shared empty state (icon, title, hint, optional action) used by the lists
+- two new home icons: الصيانة (wrench) and المخالفات (ticket); a النهاردة tile opens the new screen
+- a search entry inside the drivers list that opens the single search screen
+- a new "النهاردة" screen: today's money, open shifts, and who has not logged a reading today
+Test count unchanged from 0.3.115: 158, none added or removed.
