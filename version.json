@@ -1,9 +1,9 @@
 {
-  "versionCode": 124,
-  "versionName": "0.3.116",
-  "publishedAt": "2026-12-27T06:36:00Z",
-  "sha256": "42938677f5a875919f2ce65a9880c6227364c6dec9fe4ab098b14afe91c3f929",
+  "versionCode": 125,
+  "versionName": "0.3.117",
+  "publishedAt": "2026-12-27T07:23:00Z",
+  "sha256": "a8bb64d1ab6e19d4fa6f79a8da84bd5ba3493bd73559e6ff2143802d6eb79ff5",
   "sizeBytes": 12283028,
-  "apkUrl": "https://github.com/AbdoAlaa2025/arabyti-releases/releases/download/v0.3.116/Arabyti-0.3.116.apk",
-  "notes": "الإصدار 0.3.116: شارة ملوّنة لحالة الوردية، ورقم واحد لكل الكروت، وحالة فراغ واحدة لكل القوايم.\nأيقونتان جديدتان في الرئيسية للصيانة والمخالفات، وشاشة «النهاردة» بتجمع ورديات اليوم ومصاريفه ومين لسه ما سجّلش قراءة."
+  "apkUrl": "https://github.com/AbdoAlaa2025/arabyti-releases/releases/download/v0.3.117/Arabyti-0.3.117.apk",
+  "notes": "الإصدار 0.3.117: أيقونة خاصة لشاشة «النهاردة»، ولون التحذير اتفرّق عن لون الخطر وعن الذهبي.\nكل الكروت الصغيرة بنفس الاستدارة ونفس الحد، وآخر كل قايمة سطر «خلصت» وكام سجل."
 }
