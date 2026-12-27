@@ -7,7 +7,7 @@ name: publish-verify
 #   ٢) الإصدار منشور مش draft.
 #   ٣) لينك تحميل الـAPK بينزل 200 لزائر مجهول (من غير أي توكن).
 #   ٤) الملف اللي نزل: الحجم والبصمة sha256 مطابقين للـAPK اللي اتبنى.
-#   ٥) version.json فيه نفس الإصدار والـversionCode والبصمة والرابط (٣ محاولات).
+#   ٥) version.json فيه نفس الإصدار والـversionCode والبصمة والرابط (٥ محاولات).
 #   ٦) لينك الفيد نفسه بينزل 200.
 on:
   workflow_dispatch:
@@ -133,13 +133,13 @@ jobs:
           echo "DL_SHA=$dl_sha" >> "$GITHUB_ENV"
           echo "DL_SIZE=$dl_size" >> "$GITHUB_ENV"
 
-      - name: "٤) الفيد بيعلن نفس الإصدار والبصمة والرابط (٣ محاولات)"
+      - name: "٤) الفيد بيعلن نفس الإصدار والبصمة والرابط (٥ محاولات)"
         run: |
           set -euo pipefail
           if [ -z "$EXPECT_VERSION" ]; then EXPECT_VERSION="${TAG#v}"; fi
           echo "expect_version=$EXPECT_VERSION · expect_vc=$EXPECT_VC · feed=$FEED_URL"
           ok=0
-          for i in 1 2 3; do
+          for i in 1 2 3 4 5; do
             code="$(curl -sS -L -o /tmp/feed.json -w '%{http_code}' "$FEED_URL" || echo 000)"
             echo "— المحاولة $i: http=$code"
             if [ "$code" = "200" ] && jq -e . /tmp/feed.json >/dev/null 2>&1; then
@@ -156,10 +156,10 @@ jobs:
               if [ -z "$bad" ]; then ok=1; break; fi
               echo "   الفيد لسه مش مطابق:$bad"
             fi
-            sleep 15
+            sleep 20
           done
           if [ "$ok" = "0" ]; then
-            echo "::error::version.json مش بيعلن الإصدار $TAG صح بعد ٣ محاولات — الفيد مش متحقق. مفيش نشر صامت."
+            echo "::error::version.json مش بيعلن الإصدار $TAG صح بعد ٥ محاولات — الفيد مش متحقق. مفيش نشر صامت."
             exit 1
           fi
           echo "الفيد مطابق للإصدار والملف"

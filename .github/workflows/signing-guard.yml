@@ -286,24 +286,39 @@ jobs:
           fi
           exit $rc
 
-      - name: إيقاف النشر — بس عند مخالفة حقيقية (مش عطل بنية تحتية)
-        # عطل شبكة أو سجل بصمات مش جاي = مش سبب لسحب إصدار سليم: السحب بيعمل 404
-        # ويوقف التحديثات على الناس. السحب بس لما خطوة فحص مسجّلة مخالفة.
+      - name: تسجيل دليل المخالفة (مكتوب — مش استنتاج من ترتيب الخطوات)
+        # السحب محتاج دليل مكتوب في /tmp/violation.flag. غياب النجاح مش دليل مخالفة:
+        # عطل شبكة أو سجل بصمات مش جاي مش سبب لسحب إصدار سليم (بيعمل 404 ويوقف التحديثات).
         if: >-
           failure() && ((github.event_name == 'release' && github.event.action == 'published') || inputs.tag != '') &&
           (steps.build_scan.outcome == 'failure' || steps.godot_export.outcome == 'failure' ||
            steps.update_json.outcome == 'failure' || steps.proof.outcome == 'failure' ||
            steps.assets.outcome == 'failure' || steps.continuity.outcome == 'failure')
         run: |
-          gh release edit "${{ env.REL_TAG }}" --draft
-          echo "::error::الإصدار ${{ env.REL_TAG }} رجع draft — فيه مخالفة حقيقية في الفحص. مش منشور لحد ما يتصلح"
+          set -uo pipefail
+          {
+            echo "دليل مخالفة — الإصدار: $REL_TAG"
+            echo "الوقت: $(date -u +%FT%TZ)"
+            echo "الكوميت: ${{ github.sha }}"
+            echo "خطوات فشلت:"
+            if [ "${{ steps.build_scan.outcome }}" = "failure" ]; then echo "  - فحص سكربتات البناء"; fi
+            if [ "${{ steps.godot_export.outcome }}" = "failure" ]; then echo "  - فحص إعدادات تصدير Godot"; fi
+            if [ "${{ steps.update_json.outcome }}" = "failure" ]; then echo "  - فحص ملف التحديث"; fi
+            if [ "${{ steps.proof.outcome }}" = "failure" ]; then echo "  - فحص إثبات التستات"; fi
+            if [ "${{ steps.assets.outcome }}" = "failure" ]; then echo "  - فحص أصول الإصدار"; fi
+            if [ "${{ steps.continuity.outcome }}" = "failure" ]; then echo "  - فحص التتابع الفعلي"; fi
+          } > /tmp/violation.flag
+          cat /tmp/violation.flag
 
-      - name: فشل بنية تحتية — الإصدار مايتسحبش
-        if: >-
-          failure() && ((github.event_name == 'release' && github.event.action == 'published') || inputs.tag != '') &&
-          !(steps.build_scan.outcome == 'failure' || steps.godot_export.outcome == 'failure' ||
-            steps.update_json.outcome == 'failure' || steps.proof.outcome == 'failure' ||
-            steps.assets.outcome == 'failure' || steps.continuity.outcome == 'failure')
+      - name: إيقاف النشر — بس بدليل مخالفة مكتوب
+        if: failure() && ((github.event_name == 'release' && github.event.action == 'published') || inputs.tag != '')
         run: |
-          echo "::error::الفحص فشل من غير مخالفة مسجّلة (شبكة/سجل/خطوة البوابة) — الإصدار ${{ env.REL_TAG }} ما اتسحبش وفضل منشور. شوف اللوج وأعد التشغيل."
-          exit 1
+          set -euo pipefail
+          if [ ! -f /tmp/violation.flag ]; then
+            echo "::error::مفيش دليل مخالفة مكتوب — الإصدار $REL_TAG مايتسحبش وفضل منشور. الافتراضي: السحب محتاج دليل، مش مجرد غياب نجاح. شوف اللوج وأعد التشغيل."
+            exit 1
+          fi
+          echo "— دليل المخالفة:"
+          cat /tmp/violation.flag
+          gh release edit "$REL_TAG" --draft
+          echo "::error::الإصدار $REL_TAG رجع draft — فيه مخالفة مسجّلة فوق. مش منشور لحد ما تتصلح"
