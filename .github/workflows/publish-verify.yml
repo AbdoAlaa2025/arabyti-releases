@@ -1,0 +1,169 @@
+name: publish-verify
+
+# بوابة «مفيش نشر صامت».
+#
+# كل اللي بيتحقق منه هنا لازم يعدّي، وإلا الـrun بيفشل أحمر بصوت عالي:
+#   ١) الوركفلو نفسه اتشغّل من كوميت main — مش من كوميت تاج قديم بقواعد قديمة.
+#   ٢) الإصدار منشور مش draft.
+#   ٣) لينك تحميل الـAPK بينزل 200 لزائر مجهول (من غير أي توكن).
+#   ٤) الملف اللي نزل: الحجم والبصمة sha256 مطابقين للـAPK اللي اتبنى.
+#   ٥) version.json فيه نفس الإصدار والـversionCode والبصمة والرابط (٣ محاولات).
+#   ٦) لينك الفيد نفسه بينزل 200.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "اسم الإصدار (مثال v0.3.117)"
+        required: true
+      apk_name:
+        description: "اسم ملف الـAPK جوه أصول الإصدار"
+        required: true
+      expect_sha256:
+        description: "بصمة sha256 المتوقعة للـAPK"
+        required: false
+        default: ""
+      expect_version:
+        description: "رقم النسخة في الفيد (0.3.117) — سيبه فاضي وهيتاخد من التاج"
+        required: false
+        default: ""
+      expect_version_code:
+        description: "versionCode المتوقع في الفيد"
+        required: false
+        default: ""
+      feed_url:
+        description: "لينك version.json"
+        required: false
+        default: "https://raw.githubusercontent.com/AbdoAlaa2025/arabyti-releases/main/version.json"
+      expect_feed:
+        description: "1 = الفيد لازم يكون بيعلن الإصدار ده (مش بيتخطى)"
+        required: false
+        default: "1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-verify-${{ inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      TAG: ${{ inputs.tag }}
+      APK_NAME: ${{ inputs.apk_name }}
+      EXPECT_SHA: ${{ inputs.expect_sha256 }}
+      EXPECT_VERSION: ${{ inputs.expect_version }}
+      EXPECT_VC: ${{ inputs.expect_version_code }}
+      FEED_URL: ${{ inputs.feed_url }}
+      EXPECT_FEED: ${{ inputs.expect_feed }}
+    steps:
+      - name: "١) بوابة الكوميت: الوركفلو من main مش من تاج قديم"
+        run: |
+          set -euo pipefail
+          WF_SHA="${{ github.workflow_sha }}"
+          MAIN_SHA="$(gh api "repos/$REPO/git/ref/heads/main" --jq .object.sha)"
+          echo "workflow_sha=$WF_SHA"
+          echo "main_sha=$MAIN_SHA"
+          if [ "$WF_SHA" != "$MAIN_SHA" ]; then
+            echo "::error::الوركفلو اتشغّل من كوميت $WF_SHA مش main ($MAIN_SHA) — يعني بقواعد قديمة. وقفت قبل أي تحقق."
+            exit 1
+          fi
+          echo "الوركفلو من main — تمام"
+
+      - name: "٢) الإصدار منشور مش draft + الأصل موجود"
+        run: |
+          set -euo pipefail
+          gh release view "$TAG" --repo "$REPO" --json isDraft,tagName,assets > /tmp/rel.json
+          jq -c '{isDraft, tagName, assets: [.assets[] | {name, size, digest}]}' /tmp/rel.json
+          draft="$(jq -r '.isDraft' /tmp/rel.json)"
+          if [ "$draft" != "false" ]; then
+            echo "::error::الإصدار $TAG لسه draft (isDraft=$draft) — مش منشور، والتنزيل هيرجع 404."
+            exit 1
+          fi
+          jq -r --arg n "$APK_NAME" '.assets[] | select(.name==$n) | "\(.size) \(.url) \(.digest // "")"' /tmp/rel.json > /tmp/asset.txt
+          if [ ! -s /tmp/asset.txt ]; then
+            echo "::error::مفيش أصل اسمه $APK_NAME جوه الإصدار $TAG — الأصول: $(jq -r '[.assets[].name] | join(", ")' /tmp/rel.json)"
+            exit 1
+          fi
+          cat /tmp/asset.txt
+          echo "ASSET_SIZE=$(awk '{print $1}' /tmp/asset.txt)" >> "$GITHUB_ENV"
+          echo "ASSET_URL=$(awk '{print $2}' /tmp/asset.txt)" >> "$GITHUB_ENV"
+          echo "ASSET_DIGEST=$(awk '{print $3}' /tmp/asset.txt)" >> "$GITHUB_ENV"
+
+      - name: "٣) تحميل مجهول بدون توكن = 200، والحجم والبصمة مطابقين"
+        run: |
+          set -euo pipefail
+          # من غير Authorization نهائيًا: ده اللي بيشوفه الزائر اللي التطبيق بيبعته.
+          code="$(curl -sS -L --retry 3 --retry-delay 2 -o /tmp/dl.apk -w '%{http_code}' "$ASSET_URL")"
+          echo "http_status=$code"
+          if [ "$code" != "200" ]; then
+            echo "::error::لينك التحميل رجّع $code لزائر مجهول — لازم 200. اللينك: $ASSET_URL"
+            exit 1
+          fi
+          dl_size="$(stat -c%s /tmp/dl.apk)"
+          dl_sha="$(sha256sum /tmp/dl.apk | cut -d' ' -f1)"
+          echo "downloaded_size=$dl_size"
+          echo "downloaded_sha256=$dl_sha"
+          if [ "$dl_size" != "$ASSET_SIZE" ]; then
+            echo "::error::حجم الملف اللي نزل ($dl_size) مش حجم الأصل في الإصدار ($ASSET_SIZE)"
+            exit 1
+          fi
+          if [ -n "$EXPECT_SHA" ] && [ "$dl_sha" != "$EXPECT_SHA" ]; then
+            echo "::error::بصمة الملف اللي نزل ($dl_sha) مش البصمة المتوقعة ($EXPECT_SHA)"
+            exit 1
+          fi
+          if [ -n "$ASSET_DIGEST" ]; then
+            digest_sha="${ASSET_DIGEST#sha256:}"
+            if [ "$digest_sha" != "$dl_sha" ]; then
+              echo "::error::بصمة الإصدار المعلنة ($digest_sha) مش بصمة الملف اللي نزل ($dl_sha)"
+              exit 1
+            fi
+          fi
+          echo "DL_SHA=$dl_sha" >> "$GITHUB_ENV"
+          echo "DL_SIZE=$dl_size" >> "$GITHUB_ENV"
+
+      - name: "٤) الفيد بيعلن نفس الإصدار والبصمة والرابط (٣ محاولات)"
+        run: |
+          set -euo pipefail
+          if [ -z "$EXPECT_VERSION" ]; then EXPECT_VERSION="${TAG#v}"; fi
+          echo "expect_version=$EXPECT_VERSION · expect_vc=$EXPECT_VC · feed=$FEED_URL"
+          ok=0
+          for i in 1 2 3; do
+            code="$(curl -sS -L -o /tmp/feed.json -w '%{http_code}' "$FEED_URL" || echo 000)"
+            echo "— المحاولة $i: http=$code"
+            if [ "$code" = "200" ] && jq -e . /tmp/feed.json >/dev/null 2>&1; then
+              jq -c '{versionName, versionCode, sha256, sizeBytes, apkUrl}' /tmp/feed.json
+              if [ "$EXPECT_FEED" != "1" ]; then echo "الفحص ده متخطّى (expect_feed=0)"; ok=2; break; fi
+              bad=""
+              [ "$(jq -r '.versionName // ""' /tmp/feed.json)" = "$EXPECT_VERSION" ] || bad="$bad versionName=$(jq -r '.versionName // ""' /tmp/feed.json)≠$EXPECT_VERSION;"
+              if [ -n "$EXPECT_VC" ]; then
+                [ "$(jq -r '.versionCode // 0' /tmp/feed.json)" = "$EXPECT_VC" ] || bad="$bad versionCode=$(jq -r '.versionCode // 0' /tmp/feed.json)≠$EXPECT_VC;"
+              fi
+              [ "$(jq -r '.sha256 // ""' /tmp/feed.json)" = "$DL_SHA" ] || bad="$bad sha256≠$DL_SHA;"
+              [ "$(jq -r '.sizeBytes // 0' /tmp/feed.json)" = "$DL_SIZE" ] || bad="$bad sizeBytes=$(jq -r '.sizeBytes // 0' /tmp/feed.json)≠$DL_SIZE;"
+              [ "$(jq -r '.apkUrl // ""' /tmp/feed.json)" = "$ASSET_URL" ] || bad="$bad apkUrl≠$ASSET_URL;"
+              if [ -z "$bad" ]; then ok=1; break; fi
+              echo "   الفيد لسه مش مطابق:$bad"
+            fi
+            sleep 15
+          done
+          if [ "$ok" = "0" ]; then
+            echo "::error::version.json مش بيعلن الإصدار $TAG صح بعد ٣ محاولات — الفيد مش متحقق. مفيش نشر صامت."
+            exit 1
+          fi
+          echo "الفيد مطابق للإصدار والملف"
+
+      - name: "٥) لينك الفيد نفسه بينزل 200"
+        run: |
+          set -euo pipefail
+          code="$(curl -sS -L -o /dev/null -w '%{http_code}' "$FEED_URL")"
+          echo "feed_http=$code"
+          if [ "$code" != "200" ]; then
+            echo "::error::لينك الفيد رجّع $code — التطبيق مش هيلاقي التحديث."
+            exit 1
+          fi
+          echo "تم التحقق: الإصدار منشور · التحميل 200 مجهول · البصمة والحجم مطابقين · الفيد مطابق"

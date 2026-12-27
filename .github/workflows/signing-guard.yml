@@ -43,6 +43,22 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       REL_TAG: ${{ github.event.release.tag_name || inputs.tag }}
     steps:
+      - name: "٠) بوابة الكوميت: الوركفلو من main مش من كوميت تاج قديم"
+        # حدث release بياخد ملف الوركفلو من كوميت التاج، مش من main.
+        # تاج على كوميت قديم = حارس قديم = الإصدار يرجع draft في صمت والناس مش عارفة.
+        # الخطوة دي أول حاجة، وبتوقف قبل أي فحص أو رفع.
+        run: |
+          set -euo pipefail
+          WF_SHA="${{ github.workflow_sha }}"
+          MAIN_SHA="$(gh api "repos/${{ github.repository }}/git/ref/heads/main" --jq .object.sha)"
+          echo "workflow_sha=$WF_SHA"
+          echo "main_sha=$MAIN_SHA"
+          if [ "$WF_SHA" != "$MAIN_SHA" ]; then
+            echo "::error::الحارس اشتغل من كوميت $WF_SHA مش main ($MAIN_SHA) — قواعد قديمة. وقفت قبل أي فحص، والإصدار مش هيتلمس من هنا."
+            exit 1
+          fi
+          echo "الحارس من main — تمام"
+
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
