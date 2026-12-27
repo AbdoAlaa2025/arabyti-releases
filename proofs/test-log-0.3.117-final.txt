@@ -1,0 +1,17 @@
+Arabyti 0.3.117 (versionCode 125) — release unit test proof
+package: com.fleetcontrol.ai
+signing cert SHA-256: bab7086414675f3f23cb0f98b5d070391520f9f7fc9f36d726db8eb07ecf2f1e
+apk sha256: a8bb64d1ab6e19d4fa6f79a8da84bd5ba3493bd73559e6ff2143802d6eb79ff5
+apk size: 12283028 bytes
+command: ./gradlew :app:testReleaseUnitTest :data:testReleaseUnitTest :domain:test --offline
+result: BUILD SUCCESSFUL in 47s (rc=0)
+modules: app 76, data 42, domain 40 (48 test classes)
+
+SUMMARY: 158 tests, 0 failures
+
+What is new in 0.3.117 (approved items 4, 5, 8 plus the today-icon follow-up):
+- a dedicated sun icon for النهاردة, so it no longer shares the reports chart icon
+- warning and danger colours are now clearly different from each other and from the gold accent
+- one tile shape and one border for every small card on the home screen (FleetTokens.TileShape)
+- every list ends with a "خلصت · N سجل" line instead of empty space
+Test count unchanged from 0.3.116: 158, none added or removed.
