@@ -9,7 +9,7 @@ write_proof() {  # $1 = PASS | NOT_VERIFIED | FAIL
   EMU_STATUS="$1" EMU_PKG="${PKG:-}" EMU_VERSION="${EMU_VERSION:-${GITHUB_REF_NAME:-}}" \
   EMU_VC="${VC:-}" EMU_COLORS="${COLORS:-0}" EMU_AREA="${AREA:-0}" EMU_TEXTS="${TEXTS:-0}" EMU_FG="${FG_OK:-0}" \
   EMU_TEXT_MODE="${EMU_TEXT_MODE:-uiautomator}" \
-  EMU_RUN_ID="${GITHUB_RUN_ID:-}" EMU_REPO="${GITHUB_REPOSITORY:-}" \
+  EMU_RUN_ID="${GITHUB_RUN_ID:-}" EMU_REPO="${GITHUB_REPOSITORY:-}" EMU_SCREEN="${SCREEN:-}" \
   python3 - <<'PYPROOF'
 import datetime, hashlib, json, os
 def env(k, d=''):
@@ -31,6 +31,7 @@ proof = {
     'texts': int(env('EMU_TEXTS', '0')),
     'text_mode': env('EMU_TEXT_MODE', 'uiautomator'),
     'foreground': 'app' if env('EMU_FG') == '1' else 'not-app',
+    'screen': env('EMU_SCREEN'),
     'run_id': run_id,
     'run_url': ('https://github.com/%s/actions/runs/%s' % (env('EMU_REPO'), run_id)) if run_id else '',
     'verified_at': datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0).isoformat().replace('+00:00', 'Z'),
@@ -263,11 +264,32 @@ echo "   $FG"
 FG_OK=0
 printf '%s' "$FG" | grep -q "$PKG" && FG_OK=1
 
+echo "== ٤) بصمة الشاشة الحقيقية في اللوج؟"
+# «ألوان + مساحة» مش دليل إن اللي ظاهر هو التطبيق: شاشة خطأ حمرا بتعدّي. الشاشة الحقيقية
+# بتطبع EMU-SCREEN بعد ما ترسم، والبوابة بتفشل لو مش موجودة.
+SCREEN="$(adb logcat -d 2>/dev/null | tr -d '\r' | grep -o 'EMU-SCREEN: [A-Za-z0-9_-]*' | tail -1 | sed 's/EMU-SCREEN: //')"
+echo "   البصمة: ${SCREEN:-مفيش}"
+SCREEN_OK=0
+[ -n "$SCREEN" ] && SCREEN_OK=1
+
+echo "== ٥) في نص خطأ أو استثناء على الشاشة؟"
+# أي شاشة خطأ حمرا (فلاتر/كراش/استثناء) بتفشل الفحص، مهما كانت ألوانها حلوة.
+ERRTXT="$(grep -o 'text="[^"]*"' "$DUMP" 2>/dev/null | sed 's/text="//;s/"$//' | grep -iE 'exception|error|stack|flutter|خطأ|استثناء|فشل|مشكلة غير متوقعة|something went wrong|unhandled' | head -5 || true)"
+if [ -n "$ERRTXT" ]; then
+  echo "   نص خطأ على الشاشة: $ERRTXT"
+  ERR_OK=0
+else
+  echo "   مفيش نص خطأ"
+  ERR_OK=1
+fi
+
 echo "SMOKE-SHOT-COLORS: $COLORS"
 echo "SMOKE-SHOT-AREA: $AREA"
 echo "SMOKE-APP-TEXT: $TEXTS nodes (package ${DUMP_PKG:-none}) · mode ${TEXT_MODE:-uiautomator}"
 echo "SMOKE-FOREGROUND: $([ "$FG_OK" = 1 ] && echo app || echo not-app)"
-if [ "$SHOT_OK" = 1 ] && [ "$TEXT_OK" = 1 ] && [ "$FG_OK" = 1 ]; then
+echo "SMOKE-SCREEN: ${SCREEN:-none}"
+echo "SMOKE-ERROR-TEXT: $([ "$ERR_OK" = 1 ] && echo none || echo yes)"
+if [ "$SHOT_OK" = 1 ] && [ "$TEXT_OK" = 1 ] && [ "$FG_OK" = 1 ] && [ "$SCREEN_OK" = 1 ] && [ "$ERR_OK" = 1 ]; then
   echo "SMOKE: PASS ($PKG — صورة فيها $COLORS لون و$AREA مساحة غير الخلفية، $TEXTS نص من التطبيق، والـactivity بتاعته في المقدمة، ومفيش كراش)"
   write_proof PASS
 else
@@ -275,6 +297,8 @@ else
   [ "$SHOT_OK" = 1 ] || REASONS="$REASONS الصورة فاضية/بلا محتوى($COLORS لون · مساحة $AREA);"
   [ "$TEXT_OK" = 1 ] || REASONS="$REASONS نص التطبيق مش ظاهر($TEXTS);"
   [ "$FG_OK" = 1 ] || REASONS="$REASONS المقدمة مش التطبيق;"
+  [ "$SCREEN_OK" = 1 ] || REASONS="$REASONS مفيش بصمة شاشة من التطبيق(EMU-SCREEN);"
+  [ "$ERR_OK" = 1 ] || REASONS="$REASONS على الشاشة نص خطأ/استثناء;"
   echo "SMOKE: NOT VERIFIED —$REASONS"
   write_proof NOT_VERIFIED
   adb logcat -d > logcat-smoke.txt 2>/dev/null || true
