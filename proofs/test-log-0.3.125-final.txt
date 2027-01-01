@@ -1,0 +1,194 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Configuration on demand is an incubating feature.
+
+> Configure project :app
+WARNING: The option setting 'android.enableResourceOptimizations=false' is deprecated.
+The current default is 'true'.
+It will be removed in version 9.0 of the Android Gradle plugin.
+
+> Task :domain:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :domain:compileKotlin UP-TO-DATE
+> Task :domain:compileJava NO-SOURCE
+> Task :domain:processResources NO-SOURCE
+> Task :domain:classes UP-TO-DATE
+> Task :domain:jar UP-TO-DATE
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:buildKotlinToolingMetadata UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:generateReleaseBuildConfig UP-TO-DATE
+> Task :data:preBuild UP-TO-DATE
+> Task :data:preReleaseBuild UP-TO-DATE
+> Task :data:writeReleaseAarMetadata UP-TO-DATE
+> Task :app:checkReleaseAarMetadata UP-TO-DATE
+> Task :app:generateReleaseResValues UP-TO-DATE
+> Task :data:generateReleaseResValues UP-TO-DATE
+> Task :data:generateReleaseResources UP-TO-DATE
+> Task :data:packageReleaseResources UP-TO-DATE
+> Task :app:mapReleaseSourceSetPaths UP-TO-DATE
+> Task :app:generateReleaseResources UP-TO-DATE
+> Task :app:mergeReleaseResources UP-TO-DATE
+> Task :app:packageReleaseResources UP-TO-DATE
+> Task :app:parseReleaseLocalResources UP-TO-DATE
+> Task :app:createReleaseCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksRelease UP-TO-DATE
+> Task :data:extractDeepLinksRelease UP-TO-DATE
+> Task :data:processReleaseManifest UP-TO-DATE
+> Task :app:processReleaseMainManifest UP-TO-DATE
+> Task :app:processReleaseManifest UP-TO-DATE
+> Task :app:processReleaseManifestForPackage UP-TO-DATE
+> Task :data:compileReleaseLibraryResources UP-TO-DATE
+> Task :data:parseReleaseLocalResources UP-TO-DATE
+> Task :data:generateReleaseRFile UP-TO-DATE
+> Task :app:processReleaseResources UP-TO-DATE
+> Task :data:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :data:kspReleaseKotlin UP-TO-DATE
+> Task :data:compileReleaseKotlin UP-TO-DATE
+> Task :data:javaPreCompileRelease UP-TO-DATE
+> Task :data:compileReleaseJavaWithJavac UP-TO-DATE
+> Task :data:transformReleaseClassesWithAsm UP-TO-DATE
+> Task :data:bundleLibCompileToJarRelease UP-TO-DATE
+> Task :app:kspReleaseKotlin UP-TO-DATE
+> Task :app:compileReleaseKotlin UP-TO-DATE
+> Task :app:javaPreCompileRelease UP-TO-DATE
+> Task :app:compileReleaseJavaWithJavac UP-TO-DATE
+> Task :data:bundleLibRuntimeToJarRelease UP-TO-DATE
+> Task :app:hiltAggregateDepsRelease UP-TO-DATE
+> Task :app:hiltJavaCompileRelease UP-TO-DATE
+> Task :app:transformReleaseClassesWithAsm UP-TO-DATE
+> Task :app:bundleReleaseClassesToRuntimeJar UP-TO-DATE
+> Task :app:mergeReleaseShaders UP-TO-DATE
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :data:mergeReleaseShaders UP-TO-DATE
+> Task :data:compileReleaseShaders NO-SOURCE
+> Task :data:generateReleaseAssets UP-TO-DATE
+> Task :data:mergeReleaseAssets UP-TO-DATE
+> Task :app:mergeReleaseAssets UP-TO-DATE
+> Task :app:preReleaseUnitTestBuild UP-TO-DATE
+> Task :app:packageReleaseUnitTestForUnitTest UP-TO-DATE
+> Task :app:generateReleaseUnitTestConfig UP-TO-DATE
+> Task :app:processReleaseJavaRes UP-TO-DATE
+> Task :app:bundleReleaseClassesToCompileJar UP-TO-DATE
+> Task :app:kspReleaseUnitTestKotlin UP-TO-DATE
+> Task :app:compileReleaseUnitTestKotlin UP-TO-DATE
+> Task :app:javaPreCompileReleaseUnitTest UP-TO-DATE
+> Task :app:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :app:hiltAggregateDepsReleaseUnitTest UP-TO-DATE
+> Task :app:hiltJavaCompileReleaseUnitTest NO-SOURCE
+> Task :app:processReleaseUnitTestJavaRes UP-TO-DATE
+> Task :app:transformReleaseUnitTestClassesWithAsm UP-TO-DATE
+> Task :data:processReleaseJavaRes UP-TO-DATE
+> Task :app:testReleaseUnitTest UP-TO-DATE
+> Task :data:generateReleaseUnitTestAssets UP-TO-DATE
+> Task :data:preReleaseUnitTestBuild UP-TO-DATE
+> Task :data:mergeReleaseUnitTestAssets UP-TO-DATE
+> Task :data:checkReleaseUnitTestAarMetadata UP-TO-DATE
+> Task :data:generateReleaseUnitTestResValues UP-TO-DATE
+> Task :data:mapReleaseUnitTestSourceSetPaths UP-TO-DATE
+> Task :data:generateReleaseUnitTestResources UP-TO-DATE
+> Task :data:mergeReleaseUnitTestResources UP-TO-DATE
+> Task :data:processReleaseUnitTestManifest UP-TO-DATE
+> Task :data:processReleaseUnitTestResources UP-TO-DATE
+> Task :data:packageReleaseUnitTestForUnitTest UP-TO-DATE
+> Task :data:generateReleaseUnitTestConfig UP-TO-DATE
+> Task :data:kspReleaseUnitTestKotlin UP-TO-DATE
+> Task :data:compileReleaseUnitTestKotlin UP-TO-DATE
+> Task :data:javaPreCompileReleaseUnitTest UP-TO-DATE
+> Task :data:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :data:hiltAggregateDepsReleaseUnitTest UP-TO-DATE
+> Task :data:hiltJavaCompileReleaseUnitTest NO-SOURCE
+> Task :data:processReleaseUnitTestJavaRes UP-TO-DATE
+> Task :data:transformReleaseUnitTestClassesWithAsm UP-TO-DATE
+> Task :data:testReleaseUnitTest UP-TO-DATE
+> Task :domain:compileTestKotlin UP-TO-DATE
+> Task :domain:compileTestJava NO-SOURCE
+> Task :domain:processTestResources NO-SOURCE
+> Task :domain:testClasses UP-TO-DATE
+> Task :domain:test UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :data:preDebugBuild UP-TO-DATE
+> Task :data:writeDebugAarMetadata UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:generateDebugResValues UP-TO-DATE
+> Task :data:generateDebugResValues UP-TO-DATE
+> Task :data:generateDebugResources UP-TO-DATE
+> Task :data:packageDebugResources UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :data:extractDeepLinksDebug UP-TO-DATE
+> Task :data:processDebugManifest UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :data:compileDebugLibraryResources UP-TO-DATE
+> Task :data:parseDebugLocalResources UP-TO-DATE
+> Task :data:generateDebugRFile UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :data:kspDebugKotlin UP-TO-DATE
+> Task :data:compileDebugKotlin UP-TO-DATE
+> Task :data:javaPreCompileDebug UP-TO-DATE
+> Task :data:compileDebugJavaWithJavac UP-TO-DATE
+> Task :data:transformDebugClassesWithAsm UP-TO-DATE
+> Task :data:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :app:kspDebugKotlin UP-TO-DATE
+> Task :app:compileDebugKotlin UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac UP-TO-DATE
+> Task :data:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :app:hiltAggregateDepsDebug UP-TO-DATE
+> Task :app:hiltJavaCompileDebug UP-TO-DATE
+> Task :app:transformDebugClassesWithAsm UP-TO-DATE
+> Task :app:bundleDebugClassesToRuntimeJar UP-TO-DATE
+> Task :app:mergeDebugShaders UP-TO-DATE
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :data:mergeDebugShaders UP-TO-DATE
+> Task :data:compileDebugShaders NO-SOURCE
+> Task :data:generateDebugAssets UP-TO-DATE
+> Task :data:mergeDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets UP-TO-DATE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:packageDebugUnitTestForUnitTest UP-TO-DATE
+> Task :app:generateDebugUnitTestConfig UP-TO-DATE
+> Task :app:processDebugJavaRes UP-TO-DATE
+> Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
+> Task :app:kspDebugUnitTestKotlin UP-TO-DATE
+> Task :app:compileDebugUnitTestKotlin UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:hiltAggregateDepsDebugUnitTest UP-TO-DATE
+> Task :app:hiltJavaCompileDebugUnitTest NO-SOURCE
+> Task :app:processDebugUnitTestJavaRes UP-TO-DATE
+> Task :app:transformDebugUnitTestClassesWithAsm UP-TO-DATE
+> Task :data:processDebugJavaRes UP-TO-DATE
+> Task :app:testDebugUnitTest
+
+> Task :verifyTestRegistration
+— تشغيل التستات اللي اتشغلت فعلًا: app:['testDebugUnitTest', 'testReleaseUnitTest'], data:['testReleaseUnitTest'], domain:['test']
+TEST-REGISTRATION: ملفات فيها @Test = 75 · تستات = 231 · متسجلة = 62 ملف (213 تست) · مسموحة بسبب = 13 · ميتة = 0
+   مسموح: app/src/test/kotlin/com/fleetcontrol/app/DriverMemberShotTest.kt — لقطة شاشة Robolectric: بترسم الشاشة وتطلع PNG للمراجعة البصرية — مش تأكيد سلوك. بتتشغل بـ :app:testDebugUnitTest (بطيئة وغير حتمية في بوابة النشر).
+   مسموح: app/src/test/kotlin/com/fleetcontrol/app/FleetNarrowScreenshotTest.kt — لقطة شاشة Robolectric: بترسم الشاشة وتطلع PNG للمراجعة البصرية — مش تأكيد سلوك. بتتشغل بـ :app:testDebugUnitTest (بطيئة وغير حتمية في بوابة النشر).
+   مسموح: app/src/test/kotlin/com/fleetcontrol/app/FleetScreenshotTest.kt — لقطة شاشة Robolectric: بترسم الشاشة وتطلع PNG للمراجعة البصرية — مش تأكيد سلوك. بتتشغل بـ :app:testDebugUnitTest (بطيئة وغير حتمية في بوابة النشر).
+   مسموح: app/src/test/kotlin/com/fleetcontrol/app/HomeCardsShotTest.kt — لقطة شاشة Robolectric: بترسم الشاشة وتطلع PNG للمراجعة البصرية — مش تأكيد سلوك. بتتشغل بـ :app:testDebugUnitTest (بطيئة وغير حتمية في بوابة النشر).
+   مسموح: app/src/test/kotlin/com/fleetcontrol/app/HomeMockScreenshotTest.kt — لقطة شاشة Robolectric: بترسم الشاشة وتطلع PNG للمراجعة البصرية — مش تأكيد سلوك. بتتشغل بـ :app:testDebugUnitTest (بطيئة وغير حتمية في بوابة النشر).
+   مسموح: app/src/test/kotlin/com/fleetcontrol/app/HomeNavShotTest.kt — لقطة شاشة Robolectric: بترسم الشاشة وتطلع PNG للمراجعة البصرية — مش تأكيد سلوك. بتتشغل بـ :app:testDebugUnitTest (بطيئة وغير حتمية في بوابة النشر).
+   مسموح: app/src/test/kotlin/com/fleetcontrol/app/NotebookShotTest.kt — لقطة شاشة Robolectric: بترسم الشاشة وتطلع PNG للمراجعة البصرية — مش تأكيد سلوك. بتتشغل بـ :app:testDebugUnitTest (بطيئة وغير حتمية في بوابة النشر).
+   مسموح: app/src/test/kotlin/com/fleetcontrol/app/RedesignMockScreenshotTest.kt — لقطة شاشة Robolectric: بترسم الشاشة وتطلع PNG للمراجعة البصرية — مش تأكيد سلوك. بتتشغل بـ :app:testDebugUnitTest (بطيئة وغير حتمية في بوابة النشر).
+   مسموح: app/src/test/kotlin/com/fleetcontrol/app/ShiftAdminShotTest.kt — لقطة شاشة Robolectric: بترسم الشاشة وتطلع PNG للمراجعة البصرية — مش تأكيد سلوك. بتتشغل بـ :app:testDebugUnitTest (بطيئة وغير حتمية في بوابة النشر).
+   مسموح: app/src/test/kotlin/com/fleetcontrol/app/ShiftHistoryShotTest.kt — لقطة شاشة Robolectric: بترسم الشاشة وتطلع PNG للمراجعة البصرية — مش تأكيد سلوك. بتتشغل بـ :app:testDebugUnitTest (بطيئة وغير حتمية في بوابة النشر).
+   مسموح: app/src/test/kotlin/com/fleetcontrol/app/UpdatePanelShotTest.kt — لقطة شاشة Robolectric: بترسم الشاشة وتطلع PNG للمراجعة البصرية — مش تأكيد سلوك. بتتشغل بـ :app:testDebugUnitTest (بطيئة وغير حتمية في بوابة النشر).
+   مسموح: data/src/androidTest/kotlin/com/fleetcontrol/data/RepositorySliceTest.kt — instrumented — محتاج محاكي أندرويد (connectedDebugAndroidTest). مش مربوط بالبوابة لسه.
+   مسموح: data/src/androidTest/kotlin/com/fleetcontrol/data/RoomMigrationTest.kt — instrumented — محتاج محاكي أندرويد (connectedDebugAndroidTest). ترحيلات قاعدة البيانات، مهم يتشغّل قبل أي نشر.
+كل تست على الديسك بيتنفّذ فعلًا
+
+BUILD SUCCESSFUL in 1m 51s
+131 actionable tasks: 2 executed, 129 up-to-date
+SUMMARY: 218 tests, 0 failures
