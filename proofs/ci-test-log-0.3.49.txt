@@ -1,0 +1,25 @@
+Arabyti 0.3.49 (vc57) — release unit tests
+command: ./gradlew :app:testReleaseUnitTest --no-daemon --max-workers=1 --offline
+
+com.fleetcontrol.app.BackupRoundTripTest > wrongPasswordLeavesDataUntouched PASSED
+com.fleetcontrol.app.BackupRoundTripTest > exportThenWipeThenRestoreBringsEverythingBack PASSED
+com.fleetcontrol.app.MonthlyReportTest > monthTotalsAddFuelAndExpensesAndNeverMixThem PASSED
+com.fleetcontrol.app.MonthlyReportTest > expensesOutsideTheMonthAndOnOtherCarsStayOut PASSED
+com.fleetcontrol.app.MonthlyReportTest > emptyMonthIsAllZeros PASSED
+com.fleetcontrol.app.ShiftPhotoTest > compressionFitsTarget PASSED
+com.fleetcontrol.app.ShiftPhotoTest > stampingAddsTextBandAndKeepsSize PASSED
+com.fleetcontrol.app.UpdateCheckerTest > manifest without checksum is still an available update PASSED
+com.fleetcontrol.app.UpdateCheckerTest > up to date is distinct from failed PASSED
+com.fleetcontrol.app.UpdateCheckerTest > malformed response is a failed check PASSED
+com.fleetcontrol.app.UpdateCheckerTest > olderRemoteIsNotOffered PASSED
+com.fleetcontrol.app.UpdateCheckerTest > malformedResponseIsIgnored PASSED
+com.fleetcontrol.app.UpdateCheckerTest > network failure is a failed check not an up-to-date answer PASSED
+com.fleetcontrol.app.UpdateCheckerTest > manifest with checksum verifies it PASSED
+com.fleetcontrol.app.UpdateCheckerTest > sameVersionIsNotOffered PASSED
+com.fleetcontrol.app.UpdateCheckerTest > networkFailureLeavesAppAlone PASSED
+com.fleetcontrol.app.UpdateCheckerTest > newerVersionIsOffered PASSED
+
+Tests run: 17, Failures: 0, Errors: 0, Skipped: 0
+
+BUILD SUCCESSFUL
+rc=0
