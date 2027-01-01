@@ -13,6 +13,10 @@ on:
         description: "اختياري: اسم إصدار في الريبو فيه الـAPK — بيتنزّل بتوكن الريبو، فالإصدار يقدر يبقى draft/خاص"
         required: false
         default: ""
+      apk_api_url:
+        description: "اختياري: لينك asset API (https://api.github.com/repos/O/R/releases/assets/ID) — للتنزيل بتوكن الريبو، وهو الطريق اللي بيشتغل مع المسودات"
+        required: false
+        default: ""
       version:
         description: "اسم للـartifact (نسخة/رقم البناء)"
         required: true
@@ -42,10 +46,14 @@ jobs:
         env:
           APK_URL: ${{ inputs.apk_url }}
           TAG: ${{ inputs.tag }}
+          APK_API_URL: ${{ inputs.apk_api_url }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          if [ -n "$TAG" ]; then
+          if [ -n "$APK_API_URL" ]; then
+            # الطريق المضمون للمسودات: asset API بتوكن الريبو (قايمة الإصدارات بتخفي المسودات عن توكن read).
+            curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/octet-stream" "$APK_API_URL" -o app.apk
+          elif [ -n "$TAG" ]; then
             # إصدار (draft أو خاص): بننزّل الأصل بتوكن الريبو — مفيش لينك عام خالص.
             # المسودة مش بتظهر على /releases/tags/<tag> (بيرجع 404)، فبنلف على قايمة الإصدارات
             # ونختار بالـtag_name — القايمة بتعرض المسودات لما تكون بتوكن.
