@@ -50,6 +50,9 @@ adb shell svc power stayon true >/dev/null 2>&1 || true
 adb shell settings put global hide_error_dialogs 1 >/dev/null 2>&1
 adb shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1 || true
 adb shell wm dismiss-keyguard >/dev/null 2>&1 || true
+# دايلوج «Viewing full screen» بتاع أندرويد بيتصور بدل شاشة التطبيق وبيعدّي الفحص (ألوان ومساحة ومفيش كراش).
+# بنقفله من أصله قبل أي حاجة، وبنشيله لو ظهر في أي وقت.
+adb shell settings put secure immersive_mode_confirmations confirmed >/dev/null 2>&1 || true
 
 [ -f app.apk ] || fail "مفيش app.apk"
 echo "== sha256: $(sha256sum app.apk | cut -d' ' -f1)"
@@ -220,19 +223,35 @@ if [ -f shot-smoke-home.png ] && [ "$SHOT" != "shot-smoke-home.png" ]; then
     SHOT=shot-smoke-home.png
   fi
 fi
-RAW="$(python3 tools/png_colors.py "$SHOT" 2>/dev/null | head -1)"
-COLORS="$(printf '%s' "$RAW" | sed -nE 's/.*COLORS=([0-9]+).*/\1/p')"
-AREA="$(printf '%s' "$RAW" | sed -nE 's/.*AREA=([0-9.]+).*/\1/p')"
-if [ -z "$COLORS" ] && command -v identify >/dev/null 2>&1; then
-  COLORS="$(identify -format '%k' "$SHOT" 2>/dev/null | head -1)"
-fi
-case "$COLORS" in ''|*[!0-9]*) COLORS=0;; esac
-case "$AREA" in ''|*[!0-9.]*) AREA=0.000;; esac
+measure() {
+  RAW="$(python3 tools/png_colors.py "$1" 2>/dev/null | head -1)"
+  COLORS="$(printf '%s' "$RAW" | sed -nE 's/.*COLORS=([0-9]+).*/\1/p')"
+  AREA="$(printf '%s' "$RAW" | sed -nE 's/.*AREA=([0-9.]+).*/\1/p')"
+  if [ -z "$COLORS" ] && command -v identify >/dev/null 2>&1; then
+    COLORS="$(identify -format '%k' "$1" 2>/dev/null | head -1)"
+  fi
+  case "$COLORS" in ''|*[!0-9]*) COLORS=0;; esac
+  case "$AREA" in ''|*[!0-9.]*) AREA=0.000;; esac
+}
+# أول تشغيل بعد التعديل ممكن يطلع أسود بلون واحد (الشاشة لسه بتصحى) — إعادة تصوير بدل الحكم على أول فريم.
+measure "$SHOT"
+ATTEMPT=1
+while [ "$ATTEMPT" -lt 6 ]; do
+  if [ "$COLORS" -ge 400 ] && python3 -c "import sys; sys.exit(0 if float('$AREA') >= 0.05 else 1)"; then break; fi
+  echo "   محاولة $ATTEMPT: ألوان $COLORS · مساحة $AREA — إعادة تصوير"
+  adb shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1 || true
+  adb shell wm dismiss-keyguard >/dev/null 2>&1 || true
+  adb shell settings put secure immersive_mode_confirmations confirmed >/dev/null 2>&1 || true
+  sleep 3
+  adb exec-out screencap -p > "$SHOT" 2>/dev/null || true
+  measure "$SHOT"
+  ATTEMPT=$((ATTEMPT + 1))
+done
 echo "   ألوان فريدة: $COLORS · مساحة غير الخلفية: $AREA"
 # العدّاد لوحده مؤشر ضعيف على تصميم مسطّح (شاشة سليمة بتطلع ١٧٦ لون). المساحة **أرضية فقط**
 # ضد الشاشة الفاضية — مش حكم على التصميم: تصميم كروت بيضا على خلفية فاتحة بيطلع ٠٫٠٨ وهو سليم.
 SHOT_OK=0
-if [ "$COLORS" -ge 60 ] && python3 -c "import sys; sys.exit(0 if float('$AREA') >= 0.05 else 1)"; then
+if [ "$COLORS" -ge 400 ] && python3 -c "import sys; sys.exit(0 if float('$AREA') >= 0.05 else 1)"; then
   SHOT_OK=1
 fi
 
@@ -270,7 +289,11 @@ echo "== ٤) بصمة الشاشة الحقيقية في اللوج؟"
 SCREEN="$(adb logcat -d 2>/dev/null | tr -d '\r' | grep -o 'EMU-SCREEN: [A-Za-z0-9_-]*' | tail -1 | sed 's/EMU-SCREEN: //')"
 echo "   البصمة: ${SCREEN:-مفيش}"
 SCREEN_OK=0
-[ -n "$SCREEN" ] && SCREEN_OK=1
+# اسم الشاشة لازم يكون من قايمة معروفة عندنا. أي اسم غامب = فشل، مش نجاح.
+case "$SCREEN" in
+  account-setup|login|home|lock) SCREEN_OK=1 ;;
+  *) SCREEN_OK=0 ;;
+esac
 
 echo "== ٥) في نص خطأ أو استثناء على الشاشة؟"
 # أي شاشة خطأ حمرا (فلاتر/كراش/استثناء) بتفشل الفحص، مهما كانت ألوانها حلوة.
