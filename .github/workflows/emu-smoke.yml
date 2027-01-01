@@ -1,0 +1,94 @@
+name: emu-smoke
+# فحص دخان لأي APK على محاكي أندرويد حقيقي (الـrunner عنده KVM).
+# الهدف: يمنع نشر نسخة بتفتح على شاشة بيضا أو بتقع، قبل ما توصل للمستخدم.
+# مش مربوط بأي تطبيق: بياخد رابط APK، وبيقرا اسم الحزمة من الـAPK نفسه.
+on:
+  workflow_dispatch:
+    inputs:
+      apk_url:
+        description: "رابط تنزيل مباشر للـAPK (أو سيبها فاضية واستخدم tag)"
+        required: false
+        default: ""
+      tag:
+        description: "اختياري: اسم إصدار في الريبو فيه الـAPK — بيتنزّل بتوكن الريبو، فالإصدار يقدر يبقى draft/خاص"
+        required: false
+        default: ""
+      version:
+        description: "اسم للـartifact (نسخة/رقم البناء)"
+        required: true
+        default: dev
+      apk_sha256:
+        description: "بصمة الـAPK المتوقعة (اختياري لكن إلزامي في متجري) — لو مختلفتش الفحص بيقف"
+        required: false
+        default: ""
+      api:
+        description: "مستوى أندرويد للمحاكي (33 أو 34)"
+        required: false
+        default: "34"
+      target:
+        description: "google_apis = Pixel launcher · default = AOSP Launcher3"
+        required: false
+        default: "google_apis"
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: نزّل الـAPK
+        env:
+          APK_URL: ${{ inputs.apk_url }}
+          TAG: ${{ inputs.tag }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -n "$TAG" ]; then
+            # إصدار (draft أو خاص): بننزّل الأصل بتوكن الريبو — مفيش لينك عام خالص
+            URL="$(curl -fsS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+              "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/releases/tags/$TAG" \
+              | python3 -c 'import json,sys;d=json.load(sys.stdin);a=[x for x in d.get("assets",[]) if x["name"].endswith(".apk")];print(a[0]["url"] if a else "")')"
+            [ -n "$URL" ] || { echo "::error::مفيش APK في الإصدار $TAG"; exit 1; }
+            curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/octet-stream" "$URL" -o app.apk
+          elif [ -n "$APK_URL" ]; then
+            curl -fsSL "$APK_URL" -o app.apk
+          else
+            echo "::error::لازم apk_url أو tag"; exit 1
+          fi
+          ls -l app.apk
+          unzip -tq app.apk >/dev/null && echo "zip ok"
+          GOT="$(sha256sum app.apk | cut -d' ' -f1)"
+          echo "sha256: $GOT"
+          WANT="${{ inputs.apk_sha256 }}"
+          if [ -n "$WANT" ] && [ "$WANT" != "$GOT" ]; then
+            echo "::error::بصمة الـAPK مختلفة عن المتوقعة: $GOT مقابل $WANT"
+            exit 1
+          fi
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: فحص على المحاكي
+        uses: reactivecircus/android-emulator-runner@v2
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        with:
+          api-level: ${{ inputs.api }}
+          target: ${{ inputs.target }}
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash tools/emu_smoke.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-${{ inputs.version }}
+          path: |
+            emu-proof.json
+            shot-*.png
+            ui-*.xml
+            logcat-smoke.txt
