@@ -47,7 +47,8 @@ jobs:
           APK_URL: ${{ inputs.apk_url }}
           TAG: ${{ inputs.tag }}
           APK_API_URL: ${{ inputs.apk_api_url }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # توكن read بتاع الريبو مش شايف أصول المسودات (403) — بنستخدم توكن الريبو الكامل لو موجود.
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           if [ -n "$APK_API_URL" ]; then
