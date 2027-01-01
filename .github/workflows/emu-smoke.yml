@@ -74,7 +74,10 @@ jobs:
       - name: فحص على المحاكي
         uses: reactivecircus/android-emulator-runner@v2
         env:
-          INPUT_VERSION: ${{ inputs.version }}
+          # رقم النسخة لازم يوصل للسكربت من الإدخال. من غير كده السكربت بياخد
+          # GITHUB_REF_NAME (اسم الفرع) ويفضل الإثبات يقول «labels» بدل 1.4.60،
+          # والبوابة ترفض إثبات PASS سليم.
+          EMU_VERSION: ${{ inputs.version }}
         with:
           api-level: ${{ inputs.api }}
           target: ${{ inputs.target }}

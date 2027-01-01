@@ -6,7 +6,7 @@ set -u
 # إثبات مقروء للبوابة: الـworkflow بيطلّعه كـartifact، وسكربت النشر بيرفض ينشر من غيره.
 PROOF_FILE=emu-proof.json
 write_proof() {  # $1 = PASS | NOT_VERIFIED | FAIL
-  EMU_STATUS="$1" EMU_PKG="${PKG:-}" EMU_VERSION="${EMU_VERSION:-${INPUT_VERSION:-${GITHUB_REF_NAME:-}}}" \
+  EMU_STATUS="$1" EMU_PKG="${PKG:-}" EMU_VERSION="${EMU_VERSION:-${GITHUB_REF_NAME:-}}" \
   EMU_VC="${VC:-}" EMU_COLORS="${COLORS:-0}" EMU_AREA="${AREA:-0}" EMU_TEXTS="${TEXTS:-0}" EMU_FG="${FG_OK:-0}" \
   EMU_RUN_ID="${GITHUB_RUN_ID:-}" EMU_REPO="${GITHUB_REPOSITORY:-}" \
   python3 - <<'PYPROOF'
