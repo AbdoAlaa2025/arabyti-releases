@@ -160,6 +160,8 @@ sleep 10
 # اللانشر ممكن يفضل في المقدمة لحظة بعد am start — بنستنى التطبيق نفسه.
 for _ in $(seq 1 15); do foreground | grep -q "$PKG" && break; sleep 2; done
 shot 00-launch
+dump_ui
+python3 ci/screen_check.py --pkg "$PKG" --png 00-launch.png --ui /tmp/ui.xml --stage launch || { echo "SCREEN CHECK FAILED at launch"; exit 1; }
 
 run_walk() {
 i=1
@@ -275,6 +277,12 @@ if [ -n "${SECOND_APK_URL:-}" ]; then
   run_walk "${WALK2:-}"
 fi
 
+# فحص الشاشة الأخيرة كمان: مش كفاية إن أول شاشة عدّت.
+LAST_SHOT=$(ls -1 [0-9][0-9]-step.png 2>/dev/null | tail -1)
+if [ -n "$LAST_SHOT" ]; then
+  dump_ui
+  python3 ci/screen_check.py --pkg "$PKG" --png "$LAST_SHOT" --ui /tmp/ui.xml --stage final || { echo "SCREEN CHECK FAILED at final"; exit 1; }
+fi
 echo "WALK DONE"
 echo "== focus"
 timeout 20 adb shell dumpsys window 2>/dev/null | grep -E "mCurrentFocus" | head -3 || true
