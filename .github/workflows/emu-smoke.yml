@@ -46,10 +46,26 @@ jobs:
         run: |
           set -euo pipefail
           if [ -n "$TAG" ]; then
-            # إصدار (draft أو خاص): بننزّل الأصل بتوكن الريبو — مفيش لينك عام خالص
+            # إصدار (draft أو خاص): بننزّل الأصل بتوكن الريبو — مفيش لينك عام خالص.
+            # المسودة مش بتظهر على /releases/tags/<tag> (بيرجع 404)، فبنلف على قايمة الإصدارات
+            # ونختار بالـtag_name — القايمة بتعرض المسودات لما تكون بتوكن.
             URL="$(curl -fsS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
-              "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/releases/tags/$TAG" \
-              | python3 -c 'import json,sys;d=json.load(sys.stdin);a=[x for x in d.get("assets",[]) if x["name"].endswith(".apk")];print(a[0]["url"] if a else "")')"
+              "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/releases/tags/$TAG" 2>/dev/null \
+              | python3 -c 'import json,sys
+try: d=json.load(sys.stdin)
+except Exception: d={}
+a=[x for x in d.get("assets",[]) if x["name"].endswith(".apk")]
+print(a[0]["url"] if a else "")' || true)"
+            if [ -z "$URL" ]; then
+              URL="$(curl -fsS -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+                "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+                | TAG="$TAG" python3 -c 'import json,os,sys
+d=json.load(sys.stdin)
+tag=os.environ["TAG"]
+r=[x for x in d if x.get("tag_name")==tag]
+a=[x for x in (r[0].get("assets",[]) if r else []) if x["name"].endswith(".apk")]
+print(a[0]["url"] if a else "")')"
+            fi
             [ -n "$URL" ] || { echo "::error::مفيش APK في الإصدار $TAG"; exit 1; }
             curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/octet-stream" "$URL" -o app.apk
           elif [ -n "$APK_URL" ]; then
