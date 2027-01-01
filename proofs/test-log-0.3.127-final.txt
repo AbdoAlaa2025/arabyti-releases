@@ -1,0 +1,220 @@
+# دليل بوابة 0.3.127 (vc135) — GitHub Actions run 53097951654
+# commit da62d9b4f4094889e4620aad92e75dc4fcd833c1
+# build command: ./gradlew :app:assembleRelease
+
+
+Welcome to Gradle 8.11.1!
+
+Here are the highlights of this release:
+ - Parallel load and store for Configuration Cache
+ - Java compilation errors at the end of the build output
+ - Consolidated report for warnings and deprecations
+
+For more details see https://docs.gradle.org/8.11.1/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.11.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Configuration on demand is an incubating feature.
+
+> Configure project :app
+WARNING: The option setting 'android.enableResourceOptimizations=false' is deprecated.
+The current default is 'true'.
+It will be removed in version 9.0 of the Android Gradle plugin.
+
+> Task :domain:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :domain:compileKotlin
+> Task :domain:compileJava NO-SOURCE
+> Task :domain:processResources NO-SOURCE
+> Task :domain:classes UP-TO-DATE
+> Task :domain:jar
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preReleaseBuild UP-TO-DATE
+> Task :app:buildKotlinToolingMetadata
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :app:generateReleaseBuildConfig
+> Task :data:preBuild UP-TO-DATE
+> Task :data:preReleaseBuild UP-TO-DATE
+> Task :data:writeReleaseAarMetadata
+> Task :app:checkReleaseAarMetadata
+> Task :app:generateReleaseResValues
+> Task :data:generateReleaseResValues
+> Task :data:generateReleaseResources
+> Task :data:packageReleaseResources
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:generateReleaseResources
+> Task :app:mergeReleaseResources
+> Task :app:packageReleaseResources
+> Task :app:parseReleaseLocalResources
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease
+> Task :data:extractDeepLinksRelease
+> Task :data:processReleaseManifest
+> Task :app:processReleaseMainManifest
+> Task :app:processReleaseManifest
+> Task :app:processReleaseManifestForPackage
+> Task :data:compileReleaseLibraryResources
+> Task :data:parseReleaseLocalResources
+> Task :data:generateReleaseRFile
+> Task :app:processReleaseResources
+> Task :data:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :data:kspReleaseKotlin
+> Task :data:compileReleaseKotlin
+> Task :data:javaPreCompileRelease
+> Task :data:compileReleaseJavaWithJavac
+> Task :data:transformReleaseClassesWithAsm
+> Task :data:bundleLibCompileToJarRelease
+> Task :app:kspReleaseKotlin
+> Task :app:compileReleaseKotlin
+w: file:///home/runner/work/arabyti-android/arabyti-android/app/src/main/java/com/fleetcontrol/app/AppLockUi.kt:32:40 'fun canAuthenticate(): Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/arabyti-android/arabyti-android/app/src/main/java/com/fleetcontrol/app/SportSkin.kt:103:17 'var statusBarColor: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/arabyti-android/arabyti-android/app/src/main/java/com/fleetcontrol/app/SportSkin.kt:104:17 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
+
+> Task :app:javaPreCompileRelease
+> Task :app:compileReleaseJavaWithJavac
+> Task :data:bundleLibRuntimeToJarRelease
+> Task :app:hiltAggregateDepsRelease
+> Task :app:hiltJavaCompileRelease
+> Task :app:transformReleaseClassesWithAsm
+> Task :app:bundleReleaseClassesToRuntimeJar
+> Task :app:mergeReleaseShaders
+> Task :app:compileReleaseShaders NO-SOURCE
+> Task :app:generateReleaseAssets UP-TO-DATE
+> Task :data:mergeReleaseShaders
+> Task :data:compileReleaseShaders NO-SOURCE
+> Task :data:generateReleaseAssets UP-TO-DATE
+> Task :data:mergeReleaseAssets
+> Task :app:mergeReleaseAssets
+> Task :app:preReleaseUnitTestBuild UP-TO-DATE
+> Task :app:packageReleaseUnitTestForUnitTest
+> Task :app:generateReleaseUnitTestConfig
+> Task :app:processReleaseJavaRes
+> Task :app:bundleReleaseClassesToCompileJar
+> Task :app:kspReleaseUnitTestKotlin
+> Task :app:compileReleaseUnitTestKotlin
+> Task :app:javaPreCompileReleaseUnitTest
+> Task :app:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :app:hiltAggregateDepsReleaseUnitTest
+> Task :app:hiltJavaCompileReleaseUnitTest NO-SOURCE
+> Task :app:processReleaseUnitTestJavaRes
+> Task :app:transformReleaseUnitTestClassesWithAsm
+> Task :data:processReleaseJavaRes
+> Task :app:testReleaseUnitTest
+> Task :data:generateReleaseUnitTestAssets UP-TO-DATE
+> Task :data:preReleaseUnitTestBuild UP-TO-DATE
+> Task :data:mergeReleaseUnitTestAssets
+> Task :data:checkReleaseUnitTestAarMetadata
+> Task :data:generateReleaseUnitTestResValues
+> Task :data:mapReleaseUnitTestSourceSetPaths
+> Task :data:generateReleaseUnitTestResources
+> Task :data:mergeReleaseUnitTestResources
+> Task :data:processReleaseUnitTestManifest
+> Task :data:processReleaseUnitTestResources
+> Task :data:packageReleaseUnitTestForUnitTest
+> Task :data:generateReleaseUnitTestConfig
+> Task :data:kspReleaseUnitTestKotlin
+> Task :data:compileReleaseUnitTestKotlin
+> Task :data:javaPreCompileReleaseUnitTest
+> Task :data:compileReleaseUnitTestJavaWithJavac NO-SOURCE
+> Task :data:hiltAggregateDepsReleaseUnitTest
+> Task :data:hiltJavaCompileReleaseUnitTest NO-SOURCE
+> Task :data:processReleaseUnitTestJavaRes
+> Task :data:transformReleaseUnitTestClassesWithAsm
+> Task :data:testReleaseUnitTest
+> Task :domain:compileTestKotlin
+> Task :domain:compileTestJava NO-SOURCE
+> Task :domain:processTestResources NO-SOURCE
+> Task :domain:testClasses UP-TO-DATE
+> Task :domain:test
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig
+> Task :data:preDebugBuild UP-TO-DATE
+> Task :data:writeDebugAarMetadata
+> Task :app:checkDebugAarMetadata
+> Task :app:generateDebugResValues
+> Task :data:generateDebugResValues
+> Task :data:generateDebugResources
+> Task :data:packageDebugResources
+> Task :app:mapDebugSourceSetPaths
+> Task :app:generateDebugResources
+> Task :app:mergeDebugResources
+> Task :app:packageDebugResources
+> Task :app:parseDebugLocalResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :data:extractDeepLinksDebug
+> Task :data:processDebugManifest
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
+> Task :data:compileDebugLibraryResources
+> Task :data:parseDebugLocalResources
+> Task :data:generateDebugRFile
+> Task :app:processDebugResources
+> Task :data:kspDebugKotlin
+> Task :data:compileDebugKotlin
+> Task :data:javaPreCompileDebug
+> Task :data:compileDebugJavaWithJavac
+> Task :data:transformDebugClassesWithAsm
+> Task :data:bundleLibCompileToJarDebug
+> Task :app:kspDebugKotlin
+> Task :app:compileDebugKotlin
+w: file:///home/runner/work/arabyti-android/arabyti-android/app/src/main/java/com/fleetcontrol/app/AppLockUi.kt:32:40 'fun canAuthenticate(): Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/arabyti-android/arabyti-android/app/src/main/java/com/fleetcontrol/app/SportSkin.kt:103:17 'var statusBarColor: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/arabyti-android/arabyti-android/app/src/main/java/com/fleetcontrol/app/SportSkin.kt:104:17 'var navigationBarColor: Int' is deprecated. Deprecated in Java.
+
+> Task :app:javaPreCompileDebug
+> Task :app:compileDebugJavaWithJavac
+> Task :data:bundleLibRuntimeToJarDebug
+> Task :app:hiltAggregateDepsDebug
+> Task :app:hiltJavaCompileDebug
+> Task :app:transformDebugClassesWithAsm
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:mergeDebugShaders
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :data:mergeDebugShaders
+> Task :data:compileDebugShaders NO-SOURCE
+> Task :data:generateDebugAssets UP-TO-DATE
+> Task :data:mergeDebugAssets
+> Task :app:mergeDebugAssets
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:packageDebugUnitTestForUnitTest
+> Task :app:generateDebugUnitTestConfig
+> Task :app:processDebugJavaRes
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:kspDebugUnitTestKotlin
+> Task :app:compileDebugUnitTestKotlin
+> Task :app:javaPreCompileDebugUnitTest
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:hiltAggregateDepsDebugUnitTest
+> Task :app:hiltJavaCompileDebugUnitTest NO-SOURCE
+> Task :app:processDebugUnitTestJavaRes
+> Task :app:transformDebugUnitTestClassesWithAsm
+> Task :data:processDebugJavaRes
+> Task :app:testDebugUnitTest
+
+> Task :verifyTestRegistration
+— تشغيل التستات اللي اتشغلت فعلًا: app:['testDebugUnitTest', 'testReleaseUnitTest'], data:['testReleaseUnitTest'], domain:['test']
+TEST-REGISTRATION: ملفات فيها @Test = 77 · تستات = 241 · متسجلة = 64 ملف (223 تست) · مسموحة بسبب = 13 · ميتة = 0
+   مسموح: app/src/test/kotlin/com/fleetcontrol/app/DriverMemberShotTest.kt — لقطة شاشة Robolectric: بترسم الشاشة وتطلع PNG للمراجعة البصرية — مش تأكيد سلوك. بتتشغل بـ :app:testDebugUnitTest (بطيئة وغير حتمية في بوابة النشر).
+   مسموح: app/src/test/kotlin/com/fleetcontrol/app/FleetNarrowScreenshotTest.kt — لقطة شاشة Robolectric: بترسم الشاشة وتطلع PNG للمراجعة البصرية — مش تأكيد سلوك. بتتشغل بـ :app:testDebugUnitTest (بطيئة وغير حتمية في بوابة النشر).
+   مسموح: app/src/test/kotlin/com/fleetcontrol/app/FleetScreenshotTest.kt — لقطة شاشة Robolectric: بترسم الشاشة وتطلع PNG للمراجعة البصرية — مش تأكيد سلوك. بتتشغل بـ :app:testDebugUnitTest (بطيئة وغير حتمية في بوابة النشر).
+   مسموح: app/src/test/kotlin/com/fleetcontrol/app/HomeCardsShotTest.kt — لقطة شاشة Robolectric: بترسم الشاشة وتطلع PNG للمراجعة البصرية — مش تأكيد سلوك. بتتشغل بـ :app:testDebugUnitTest (بطيئة وغير حتمية في بوابة النشر).
+   مسموح: app/src/test/kotlin/com/fleetcontrol/app/HomeMockScreenshotTest.kt — لقطة شاشة Robolectric: بترسم الشاشة وتطلع PNG للمراجعة البصرية — مش تأكيد سلوك. بتتشغل بـ :app:testDebugUnitTest (بطيئة وغير حتمية في بوابة النشر).
+   مسموح: app/src/test/kotlin/com/fleetcontrol/app/HomeNavShotTest.kt — لقطة شاشة Robolectric: بترسم الشاشة وتطلع PNG للمراجعة البصرية — مش تأكيد سلوك. بتتشغل بـ :app:testDebugUnitTest (بطيئة وغير حتمية في بوابة النشر).
+   مسموح: app/src/test/kotlin/com/fleetcontrol/app/NotebookShotTest.kt — لقطة شاشة Robolectric: بترسم الشاشة وتطلع PNG للمراجعة البصرية — مش تأكيد سلوك. بتتشغل بـ :app:testDebugUnitTest (بطيئة وغير حتمية في بوابة النشر).
+   مسموح: app/src/test/kotlin/com/fleetcontrol/app/RedesignMockScreenshotTest.kt — لقطة شاشة Robolectric: بترسم الشاشة وتطلع PNG للمراجعة البصرية — مش تأكيد سلوك. بتتشغل بـ :app:testDebugUnitTest (بطيئة وغير حتمية في بوابة النشر).
+   مسموح: app/src/test/kotlin/com/fleetcontrol/app/ShiftAdminShotTest.kt — لقطة شاشة Robolectric: بترسم الشاشة وتطلع PNG للمراجعة البصرية — مش تأكيد سلوك. بتتشغل بـ :app:testDebugUnitTest (بطيئة وغير حتمية في بوابة النشر).
+   مسموح: app/src/test/kotlin/com/fleetcontrol/app/ShiftHistoryShotTest.kt — لقطة شاشة Robolectric: بترسم الشاشة وتطلع PNG للمراجعة البصرية — مش تأكيد سلوك. بتتشغل بـ :app:testDebugUnitTest (بطيئة وغير حتمية في بوابة النشر).
+   مسموح: app/src/test/kotlin/com/fleetcontrol/app/UpdatePanelShotTest.kt — لقطة شاشة Robolectric: بترسم الشاشة وتطلع PNG للمراجعة البصرية — مش تأكيد سلوك. بتتشغل بـ :app:testDebugUnitTest (بطيئة وغير حتمية في بوابة النشر).
+   مسموح: data/src/androidTest/kotlin/com/fleetcontrol/data/RepositorySliceTest.kt — instrumented — محتاج محاكي أندرويد (connectedDebugAndroidTest). مش مربوط بالبوابة لسه.
+   مسموح: data/src/androidTest/kotlin/com/fleetcontrol/data/RoomMigrationTest.kt — instrumented — محتاج محاكي أندرويد (connectedDebugAndroidTest). ترحيلات قاعدة البيانات، مهم يتشغّل قبل أي نشر.
+كل تست على الديسك بيتنفّذ فعلًا
+
+BUILD SUCCESSFUL in 8m 37s
+131 actionable tasks: 131 executed
+SUMMARY: 228 tests, 0 failures
+
+--- build log ---
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so.
+BUILD SUCCESSFUL in 3m 2s
